@@ -1,0 +1,541 @@
+[
+ {
+  "id": 1,
+  "start": 10.4,
+  "end": 18.45,
+  "src": "Sofranıza kızartılmış olarak gelen balıklar vardır. Balığın ayrı destanı, ayrı hikâyesi var.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 10.4,
+   "speech_end": 18.44,
+   "speaking_s": 6.9,
+   "pauses": [
+    [
+     2.55,
+     0.5
+    ],
+    [
+     4.8,
+     0.64
+    ]
+   ],
+   "src_syll": 33,
+   "pace_syll_s": 4.78
+  }
+ },
+ {
+  "id": 2,
+  "start": 18.5,
+  "end": 23.05,
+  "src": "Bir yönünü arz edeceğim. İçine girersek çıkamayız, çok derin.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 18.5,
+   "speech_end": 22.6,
+   "speaking_s": 3.85,
+   "pauses": [
+    [
+     1.45,
+     0.25
+    ]
+   ],
+   "src_syll": 22,
+   "pace_syll_s": 5.71
+  }
+ },
+ {
+  "id": 3,
+  "start": 23.1,
+  "end": 29.05,
+  "src": "Ama o derin şey sizin sofranıza konur. Vücudunuzun proteine ihtiyacı var.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 23.1,
+   "speech_end": 28.99,
+   "speaking_s": 5.89,
+   "pauses": [],
+   "src_syll": 28,
+   "pace_syll_s": 4.75
+  }
+ },
+ {
+  "id": 4,
+  "start": 29.1,
+  "end": 36.55,
+  "src": "Bu ihtiyacı def etmek için ağzınıza tiksinti de verilmemiş. Ağzınız da hissesini, payını, rüşvetini alıyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 29.1,
+   "speech_end": 36.4,
+   "speaking_s": 7.3,
+   "pauses": [],
+   "src_syll": 40,
+   "pace_syll_s": 5.48
+  }
+ },
+ {
+  "id": 5,
+  "start": 36.6,
+  "end": 41.75,
+  "src": "Yediğiniz zaman ağzınız lezzet duyuyor. Ya ağzınız lezzet duymasaydı balık yerken?",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 36.6,
+   "speech_end": 41.7,
+   "speaking_s": 5.1,
+   "pauses": [],
+   "src_syll": 28,
+   "pace_syll_s": 5.49
+  }
+ },
+ {
+  "id": 6,
+  "start": 41.8,
+  "end": 48.25,
+  "src": "Yemeyecektiniz. Yemeyecek, balık ve emsali şeyleri yemediğinizden dolayı da ölecektiniz.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 41.83,
+   "speech_end": 47.61,
+   "speaking_s": 5.78,
+   "pauses": [],
+   "src_syll": 34,
+   "pace_syll_s": 5.88
+  }
+ },
+ {
+  "id": 7,
+  "start": 48.3,
+  "end": 53.45,
+  "src": "Onun vücudundaki proteinle siz yaşıyorsunuz. Allah onunla yaşatıyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 48.3,
+   "speech_end": 53.14,
+   "speaking_s": 4.84,
+   "pauses": [],
+   "src_syll": 26,
+   "pace_syll_s": 5.37
+  }
+ },
+ {
+  "id": 8,
+  "start": 53.5,
+  "end": 62.75,
+  "src": "Bu canlıyı yaratan, o hayat macunuyla canlı arasında münasebet kurmuştur. O macun bu canlıyı ayakta tutacaktır.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "ASR gave \"o hayatlar macunla\"; I read it as \"o hayat macunuyla\" (the life-sustaining food, here the fish).",
+  "timing": {
+   "speech_start": 53.5,
+   "speech_end": 62.08,
+   "speaking_s": 8.24,
+   "pauses": [
+    [
+     5.72,
+     0.34
+    ]
+   ],
+   "src_syll": 41,
+   "pace_syll_s": 4.98
+  }
+ },
+ {
+  "id": 9,
+  "start": 62.8,
+  "end": 67.95,
+  "src": "Bu iki şeyi birbirinden koparamazsınız. Balık destanı olan şeydir.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 62.8,
+   "speech_end": 67.94,
+   "speaking_s": 4.64,
+   "pauses": [
+    [
+     2.25,
+     0.5
+    ]
+   ],
+   "src_syll": 24,
+   "pace_syll_s": 5.17
+  }
+ },
+ {
+  "id": 10,
+  "start": 68.0,
+  "end": 74.15,
+  "src": "Ama bir de ona dikkat edin. Onun sağ ve solunda hatlar vardır, upuzun hatlar.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Hatlar\" means the lateral lines on the fish's sides.",
+  "timing": {
+   "speech_start": 68.0,
+   "speech_end": 74.09,
+   "speaking_s": 6.09,
+   "pauses": [],
+   "src_syll": 26,
+   "pace_syll_s": 4.27
+  }
+ },
+ {
+  "id": 11,
+  "start": 74.2,
+  "end": 80.65,
+  "src": "Uzun zaman beşer, onu yiyen kimseler gibi şaşkın şaşkın ona baktı. Bu hatlar nelerdir?",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 74.2,
+   "speech_end": 80.61,
+   "speaking_s": 6.41,
+   "pauses": [],
+   "src_syll": 29,
+   "pace_syll_s": 4.52
+  }
+ },
+ {
+  "id": 12,
+  "start": 80.7,
+  "end": 87.55,
+  "src": "Niçin bu siyah hatlar vardır? Ben, ben böyle bunun sağında solunda bunu...",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "Unfinished sentence; the speaker breaks off.",
+  "timing": {
+   "speech_start": 80.7,
+   "speech_end": 87.05,
+   "speaking_s": 5.68,
+   "pauses": [
+    [
+     5.46,
+     0.67
+    ]
+   ],
+   "src_syll": 23,
+   "pace_syll_s": 4.05
+  }
+ },
+ {
+  "id": 13,
+  "start": 87.6,
+  "end": 94.85,
+  "src": "Büyütücü aletler altında bunlara bakıldığı zaman bunların basit renk hatları olmadığı görüldü.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 87.6,
+   "speech_end": 94.84,
+   "speaking_s": 7.24,
+   "pauses": [],
+   "src_syll": 35,
+   "pace_syll_s": 4.83
+  }
+ },
+ {
+  "id": 14,
+  "start": 94.9,
+  "end": 101.15,
+  "src": "Görüldü ki bunlar büyük çapta esasen duyurucu bir kısım uzuvlardan ibarettir.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "ASR \"uzulardan\" read as \"uzuvlardan\" (organs).",
+  "timing": {
+   "speech_start": 94.9,
+   "speech_end": 101.14,
+   "speaking_s": 6.24,
+   "pauses": [],
+   "src_syll": 28,
+   "pace_syll_s": 4.49
+  }
+ },
+ {
+  "id": 15,
+  "start": 101.2,
+  "end": 117.15,
+  "src": "Âdeta balığın sağında ve solunda göndermeçlere bağlı bir kısım almaçlar, bir kısım antenler ve almaçlara bağlı bir kısım antenler hâlinde, etrafıyla münasebet kurmak için bir anten hâlinde...",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Göndermeç\" means transmitter and \"almaç\" means receiver. The sentence is left unfinished.",
+  "timing": {
+   "speech_start": 101.2,
+   "speech_end": 117.03,
+   "speaking_s": 15.83,
+   "pauses": [],
+   "src_syll": 66,
+   "pace_syll_s": 4.17
+  }
+ },
+ {
+  "id": 16,
+  "start": 117.2,
+  "end": 128.64,
+  "src": "En modern arabalarda ön veya arka camlarında anteni camın içinde tespit ediyorlar. Bakıyorsunuz, çizgiler hâlinde bir kavis çiziyor anten onun içinde.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "The ASR has \"ön veya camlarında\". \"arka\" seems swallowed in the gap, so I added it.",
+  "timing": {
+   "speech_start": 117.2,
+   "speech_end": 128.63,
+   "speaking_s": 11.18,
+   "pauses": [
+    [
+     10.9,
+     0.25
+    ]
+   ],
+   "src_syll": 55,
+   "pace_syll_s": 4.92
+  }
+ },
+ {
+  "id": 17,
+  "start": 128.69,
+  "end": 142.14,
+  "src": "Öyle de balığın Hâlik'i olan Allah, yaratırken sağında solunda bir kısım uzuvlardan ibaret antenler yapı vermiş. O yolunu bununla tayin ediyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Hâlik\" means Creator.",
+  "timing": {
+   "speech_start": 128.69,
+   "speech_end": 141.85,
+   "speaking_s": 12.48,
+   "pauses": [
+    [
+     10.17,
+     0.38
+    ],
+    [
+     12.63,
+     0.3
+    ]
+   ],
+   "src_syll": 52,
+   "pace_syll_s": 4.17
+  }
+ },
+ {
+  "id": 18,
+  "start": 142.19,
+  "end": 160.24,
+  "src": "Şayet bir yerde bir kaya parçası, sert bir cisim varsa, bir hâciz varsa, bir berzah varsa, daha oraya yanaşırken suyun tazyikiyle, hemen suyun gelip gitmesiyle, anteni hemen, çok hassas, yüksek çapta duyurucu olan bu anten haber veriyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Hâcİz\" means barrier and \"berzah\" means obstacle or partition.",
+  "timing": {
+   "speech_start": 142.19,
+   "speech_end": 159.92,
+   "speaking_s": 17.39,
+   "pauses": [
+    [
+     2.15,
+     0.34
+    ]
+   ],
+   "src_syll": 78,
+   "pace_syll_s": 4.49
+  }
+ },
+ {
+  "id": 19,
+  "start": 160.29,
+  "end": 164.24,
+  "src": "O da daha oraya gitmeden hemen dönüveriyor orada.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "ASR \"dönü veriyor\" read as \"dönüveriyor\" (it quickly turns back).",
+  "timing": {
+   "speech_start": 160.29,
+   "speech_end": 164.16,
+   "speaking_s": 3.57,
+   "pauses": [
+    [
+     3.41,
+     0.3
+    ]
+   ],
+   "src_syll": 20,
+   "pace_syll_s": 5.6
+  }
+ },
+ {
+  "id": 20,
+  "start": 164.29,
+  "end": 183.84,
+  "src": "Maslahata, faydaya en uygun şekilde, gözü tırmalamayacak şekilde, aynı zamanda ona süs katar mahiyette, balığın hayatının devamı için sağına soluna anteni yerleştiren Allah, o antenlerle dahi senin kalbine bir kısım şerareler gönderiyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Şerare\" means spark.",
+  "timing": {
+   "speech_start": 164.31,
+   "speech_end": 183.79,
+   "speaking_s": 19.48,
+   "pauses": [],
+   "src_syll": 88,
+   "pace_syll_s": 4.52
+  }
+ },
+ {
+  "id": 21,
+  "start": 183.89,
+  "end": 193.84,
+  "src": "Lâ ilâhe illallah şerareleri gönderiyor. Falan yerde çıkan balığın bilmem neresinde \"Allah\" yazılı meselesi üzerinde durmamak lazım.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Lâ ilâhe illallah\" sits inside a Turkish sentence, so the line stays dubbed.",
+  "timing": {
+   "speech_start": 183.89,
+   "speech_end": 193.74,
+   "speaking_s": 9.85,
+   "pauses": [],
+   "src_syll": 49,
+   "pace_syll_s": 4.97
+  }
+ },
+ {
+  "id": 22,
+  "start": 193.89,
+  "end": 198.64,
+  "src": "Allah celle celâlühû balığın her yerine kendi adını yazmıştır.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"celle celâlühû\" is missing from the ASR, but there is a pause after \"Allah\" and the video description quotes this sentence with it. Check the audio.",
+  "timing": {
+   "speech_start": 193.89,
+   "speech_end": 198.59,
+   "speaking_s": 4.7,
+   "pauses": [],
+   "src_syll": 23,
+   "pace_syll_s": 4.89
+  }
+ },
+ {
+  "id": 23,
+  "start": 198.69,
+  "end": 216.24,
+  "src": "Onun sağındaki hatta, solundaki hatta şayet bin tane anten varsa, gönderen anten ve alan anten, bütün bu antenlerin çıkardığı manyetik dalgalar âdeta seni manyetik alanına alıyor, o sahaya alıyor, sana bir kısım şeyleri dikte etmeye çalışıyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 198.72,
+   "speech_end": 216.14,
+   "speaking_s": 17.42,
+   "pauses": [],
+   "src_syll": 89,
+   "pace_syll_s": 5.11
+  }
+ },
+ {
+  "id": 24,
+  "start": 216.29,
+  "end": 224.24,
+  "src": "O şeyler, Allah'ın sana anlatmak istediği şeylerdir. O şeyler, lâ ilâhe illallah Muhammedün Resûlullah'tır.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "The Arabic phrase is part of a Turkish sentence, so the line stays dubbed. ASR had \"Allah'sın\", read as \"Allah'ın\".",
+  "timing": {
+   "speech_start": 216.29,
+   "speech_end": 224.21,
+   "speaking_s": 7.26,
+   "pauses": [
+    [
+     7.0,
+     0.66
+    ]
+   ],
+   "src_syll": 37,
+   "pace_syll_s": 5.1
+  }
+ },
+ {
+  "id": 25,
+  "start": 224.29,
+  "end": 238.84,
+  "src": "İçi yarılmış balıkta, insanın kalbinde lafza-i celâli aramak esasen şaşkınlığın... Maddeye boğulmuş insan her şeyi gözüyle böyle görüyor gibi görmeye alıştığından bunu böyle görmek ister.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "\"Lafza-i celâl\" means the word \"Allah\" written out. The first sentence trails off after \"şaşkınlığın\".",
+  "timing": {
+   "speech_start": 224.3,
+   "speech_end": 238.73,
+   "speaking_s": 14.43,
+   "pauses": [],
+   "src_syll": 67,
+   "pace_syll_s": 4.64
+  }
+ },
+ {
+  "id": 26,
+  "start": 238.89,
+  "end": 245.24,
+  "src": "Hâlbuki Allah onda değil, hücrede dahi adını yazmış, kendisini gösteriyor.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "There is a pause after \"Allah\". It may hold an unrecognised \"celle celâlühû\"; check the audio.",
+  "timing": {
+   "speech_start": 238.89,
+   "speech_end": 245.16,
+   "speaking_s": 6.27,
+   "pauses": [],
+   "src_syll": 27,
+   "pace_syll_s": 4.31
+  }
+ },
+ {
+  "id": 27,
+  "start": 245.29,
+  "end": 253.64,
+  "src": "Ama nizam diliyle, maslahat diliyle, hikmet diliyle, fayda diliyle anlatıyor kendisini.",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "",
+  "timing": {
+   "speech_start": 245.29,
+   "speech_end": 253.57,
+   "speaking_s": 7.85,
+   "pauses": [
+    [
+     7.68,
+     0.43
+    ]
+   ],
+   "src_syll": 31,
+   "pace_syll_s": 3.95
+  }
+ },
+ {
+  "id": 28,
+  "start": 253.69,
+  "end": 260.46,
+  "src": "Düşünene, tefekkür edene, aklı olana anlatıyor. Allah bizlere akıl ihsan...",
+  "keep_original": false,
+  "subtitle": "",
+  "note": "The recording cuts off mid-sentence, probably before \"ihsan eylesin\".",
+  "timing": {
+   "speech_start": 253.71,
+   "speech_end": 260.45,
+   "speaking_s": 6.74,
+   "pauses": [],
+   "src_syll": 28,
+   "pace_syll_s": 4.15
+  }
+ }
+]

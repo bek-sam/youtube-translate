@@ -1,0 +1,13 @@
+# your settings and keys
+config.env
+.env
+# videos, voices and models: never commit these
+work/
+models/
+seed-vc/
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store

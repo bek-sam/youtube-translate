@@ -1,0 +1,910 @@
+[
+ {
+  "id": 1,
+  "start": 0.0,
+  "end": 12.5,
+  "timing": {
+   "speech_start": 0.72,
+   "speech_end": 12.49,
+   "speaking_s": 8.87,
+   "pauses": [
+    [
+     2.85,
+     1.11
+    ],
+    [
+     7.75,
+     1.06
+    ],
+    [
+     9.93,
+     0.73
+    ]
+   ],
+   "pace_syll_s": 5.86,
+   "pause_after": [
+    {
+     "after_word": "arızasız",
+     "at": 2.85,
+     "len": 1.11
+    },
+    {
+     "after_word": "doğrusu",
+     "at": 7.75,
+     "len": 1.06
+    },
+    {
+     "after_word": "ama",
+     "at": 9.93,
+     "len": 0.73
+    }
+   ],
+   "src_syll": 52
+  },
+  "src": "Ruh-u Seyyidü'l Enam'ın arızasız soluklandığı dönemler, soluklanacağı dönemler daha doğrusu uzak değildir ama uzak olmayan bir şey daha vardır."
+ },
+ {
+  "id": 2,
+  "start": 13.58,
+  "end": 15.96,
+  "timing": {
+   "speech_start": 13.58,
+   "speech_end": 15.95,
+   "speaking_s": 2.37,
+   "pauses": [],
+   "pace_syll_s": 5.06,
+   "pause_after": [],
+   "src_syll": 12
+  },
+  "src": "Bizim vaade vefasızlık etmemiz."
+ },
+ {
+  "id": 3,
+  "start": 17.58,
+  "end": 23.64,
+  "timing": {
+   "speech_start": 17.58,
+   "speech_end": 23.64,
+   "speaking_s": 5.55,
+   "pauses": [
+    [
+     2.39,
+     0.51
+    ]
+   ],
+   "pace_syll_s": 6.67,
+   "pause_after": [
+    {
+     "after_word": "çürümeden",
+     "at": 19.97,
+     "len": 0.51
+    }
+   ],
+   "src_syll": 37
+  },
+  "src": "Dünyada en zor şey insanların çürümeden oldukları gibi kalmaları, hatta işi ileriye götürmeleri."
+ },
+ {
+  "id": 4,
+  "start": 23.64,
+  "end": 38.16,
+  "timing": {
+   "speech_start": 24.51,
+   "speech_end": 38.15,
+   "speaking_s": 8.9,
+   "pauses": [
+    [
+     1.99,
+     0.49
+    ],
+    [
+     3.66,
+     0.62
+    ],
+    [
+     6.65,
+     1.68
+    ],
+    [
+     10.0,
+     0.74
+    ],
+    [
+     11.34,
+     1.21
+    ]
+   ],
+   "pace_syll_s": 5.28,
+   "pause_after": [
+    {
+     "after_word": "",
+     "at": 25.63,
+     "len": 0.49
+    },
+    {
+     "after_word": "safvetleriyle,",
+     "at": 27.3,
+     "len": 0.62
+    },
+    {
+     "after_word": "olmadan",
+     "at": 30.29,
+     "len": 1.68
+    },
+    {
+     "after_word": "tertemiz,",
+     "at": 33.64,
+     "len": 0.74
+    },
+    {
+     "after_word": "dümdüz",
+     "at": 34.98,
+     "len": 1.21
+    }
+   ],
+   "src_syll": 47
+  },
+  "src": "Safvetleriyle, derinlikleriyle, dünya adına hiçbir beklentileri olmadan tertemiz, dupduru, dümdüz bu işi sonuna kadar götürmeleri."
+ },
+ {
+  "id": 5,
+  "start": 39.12,
+  "end": 54.82,
+  "timing": {
+   "speech_start": 39.41,
+   "speech_end": 54.76,
+   "speaking_s": 13.12,
+   "pauses": [
+    [
+     3.87,
+     0.57
+    ],
+    [
+     6.75,
+     0.83
+    ],
+    [
+     10.35,
+     0.83
+    ]
+   ],
+   "pace_syll_s": 5.41,
+   "pause_after": [
+    {
+     "after_word": "alakalı",
+     "at": 42.99,
+     "len": 0.57
+    },
+    {
+     "after_word": "olunca",
+     "at": 45.87,
+     "len": 0.83
+    },
+    {
+     "after_word": "gibi",
+     "at": 49.47,
+     "len": 0.83
+    }
+   ],
+   "src_syll": 71
+  },
+  "src": "Dünyevi, cismani, bedeni, istikballe alakalı belli beklentiler söz konusu olunca, tam böyle başımıza konacak devlet kuşu gibi o hale gelir de sonra konmadan kalkar gider bir başkasının başına konar."
+ },
+ {
+  "id": 6,
+  "start": 56.1,
+  "end": 63.0,
+  "timing": {
+   "speech_start": 56.1,
+   "speech_end": 62.99,
+   "speaking_s": 5.75,
+   "pauses": [
+    [
+     1.65,
+     0.55
+    ],
+    [
+     4.99,
+     0.59
+    ]
+   ],
+   "pace_syll_s": 5.74,
+   "pause_after": [
+    {
+     "after_word": "duruluğunda",
+     "at": 57.75,
+     "len": 0.55
+    },
+    {
+     "after_word": "safi",
+     "at": 61.09,
+     "len": 0.59
+    }
+   ],
+   "src_syll": 33
+  },
+  "src": "Çünkü Kabe duruluğunda, Hazreti Muhammed safvetinde safi insanlar, safi mekanlar ister bu iş."
+ },
+ {
+  "id": 7,
+  "start": 69.0,
+  "end": 80.44,
+  "timing": {
+   "speech_start": 69.61,
+   "speech_end": 80.43,
+   "speaking_s": 8.56,
+   "pauses": [
+    [
+     3.23,
+     1.13
+    ],
+    [
+     5.45,
+     0.37
+    ],
+    [
+     8.67,
+     0.76
+    ]
+   ],
+   "pace_syll_s": 5.96,
+   "pause_after": [
+    {
+     "after_word": "da",
+     "at": 72.23,
+     "len": 1.13
+    },
+    {
+     "after_word": "o",
+     "at": 74.45,
+     "len": 0.37
+    },
+    {
+     "after_word": "mevzunda",
+     "at": 77.67,
+     "len": 0.76
+    }
+   ],
+   "src_syll": 51
+  },
+  "src": "Allah'ın yapacağından endişeniz olmasın da, sizin o işe liyakatınızı koruyup koruyamayacağınız mevzunda endişeden hiç fariğ olmayın."
+ },
+ {
+  "id": 8,
+  "start": 81.74,
+  "end": 83.2,
+  "timing": {
+   "speech_start": 81.77,
+   "speech_end": 83.19,
+   "speaking_s": 1.42,
+   "pauses": [],
+   "pace_syll_s": 7.04,
+   "pause_after": [],
+   "src_syll": 10
+  },
+  "src": "O çok ciddi samimiyet ister."
+ },
+ {
+  "id": 9,
+  "start": 84.76,
+  "end": 87.76,
+  "timing": {
+   "speech_start": 84.76,
+   "speech_end": 87.75,
+   "speaking_s": 2.99,
+   "pauses": [],
+   "pace_syll_s": 7.36,
+   "pause_after": [],
+   "src_syll": 22
+  },
+  "src": "Samimiyet de iki kelime ile ölçüsünü sık sık veriyorum."
+ },
+ {
+  "id": 10,
+  "start": 89.36,
+  "end": 95.0,
+  "timing": {
+   "speech_start": 89.36,
+   "speech_end": 94.97,
+   "speaking_s": 5.26,
+   "pauses": [
+    [
+     3.83,
+     0.35
+    ]
+   ],
+   "pace_syll_s": 5.89,
+   "pause_after": [
+    {
+     "after_word": "mülazayı",
+     "at": 93.19,
+     "len": 0.35
+    }
+   ],
+   "src_syll": 31
+  },
+  "src": "Allah'ın marziyatına kilitlenip onun dışında her mülahazayı tali mülahaza sayma."
+ },
+ {
+  "id": 11,
+  "start": 95.96,
+  "end": 105.52,
+  "timing": {
+   "speech_start": 96.54,
+   "speech_end": 105.5,
+   "speaking_s": 7.21,
+   "pauses": [
+    [
+     1.88,
+     0.74
+    ],
+    [
+     4.71,
+     0.56
+    ],
+    [
+     8.02,
+     0.45
+    ]
+   ],
+   "pace_syll_s": 5.83,
+   "pause_after": [
+    {
+     "after_word": "hükümranlığı",
+     "at": 97.84,
+     "len": 0.74
+    },
+    {
+     "after_word": "Cumhurbaşkanı",
+     "at": 100.67,
+     "len": 0.56
+    },
+    {
+     "after_word": "bunlar",
+     "at": 103.98,
+     "len": 0.45
+    }
+   ],
+   "src_syll": 42
+  },
+  "src": "Dünya hükümranlığı, başbakan olma, cumhurbaşkanı olma, Asyalara, Afrikalara hakim olma bütün bunlar tali meseleler."
+ },
+ {
+  "id": 12,
+  "start": 106.36,
+  "end": 113.6,
+  "timing": {
+   "speech_start": 106.36,
+   "speech_end": 113.56,
+   "speaking_s": 6.6,
+   "pauses": [
+    [
+     3.37,
+     0.6
+    ]
+   ],
+   "pace_syll_s": 5.76,
+   "pause_after": [
+    {
+     "after_word": "çoluk",
+     "at": 109.73,
+     "len": 0.6
+    }
+   ],
+   "src_syll": 38
+  },
+  "src": "Bu tali meselelerinin yanında izdivaçlar, çoluk çocuk, dünya mameleki bunlar talinin talisi meseleler."
+ },
+ {
+  "id": 13,
+  "start": 115.6,
+  "end": 119.0,
+  "timing": {
+   "speech_start": 115.6,
+   "speech_end": 118.99,
+   "speaking_s": 3.39,
+   "pauses": [],
+   "pace_syll_s": 6.19,
+   "pause_after": [],
+   "src_syll": 21
+  },
+  "src": "Bütün duygusuyla, düşüncesiyle, mantığıyla, muhakemesiyle."
+ },
+ {
+  "id": 14,
+  "start": 120.92,
+  "end": 127.0,
+  "timing": {
+   "speech_start": 120.92,
+   "speech_end": 126.52,
+   "speaking_s": 4.52,
+   "pauses": [
+    [
+     0.63,
+     0.75
+    ],
+    [
+     3.19,
+     0.33
+    ]
+   ],
+   "pace_syll_s": 6.19,
+   "pause_after": [
+    {
+     "after_word": "",
+     "at": 121.55,
+     "len": 0.75
+    },
+    {
+     "after_word": "için",
+     "at": 124.11,
+     "len": 0.33
+    }
+   ],
+   "src_syll": 28
+  },
+  "src": "Hamasi destan hüviyetine irca için bu kelimeleri tekrar etmiyorum yani."
+ },
+ {
+  "id": 15,
+  "start": 127.74,
+  "end": 132.06,
+  "timing": {
+   "speech_start": 127.75,
+   "speech_end": 132.03,
+   "speaking_s": 4.28,
+   "pauses": [],
+   "pace_syll_s": 5.37,
+   "pause_after": [],
+   "src_syll": 23
+  },
+  "src": "Nasıl duyguda, düşüncede, mantıkta, felsefede dirilme bir esastır."
+ },
+ {
+  "id": 16,
+  "start": 132.86,
+  "end": 138.54,
+  "timing": {
+   "speech_start": 132.86,
+   "speech_end": 138.49,
+   "speaking_s": 4.94,
+   "pauses": [
+    [
+     1.93,
+     0.69
+    ]
+   ],
+   "pace_syll_s": 5.87,
+   "pause_after": [
+    {
+     "after_word": "hususlarda",
+     "at": 134.79,
+     "len": 0.69
+    }
+   ],
+   "src_syll": 29
+  },
+  "src": "Aynen öyle de bütün bu hususlarda insan tazeliğini koruması, bayatlamaması."
+ },
+ {
+  "id": 17,
+  "start": 140.64,
+  "end": 145.72,
+  "timing": {
+   "speech_start": 140.64,
+   "speech_end": 145.47,
+   "speaking_s": 4.03,
+   "pauses": [
+    [
+     0.75,
+     0.8
+    ]
+   ],
+   "pace_syll_s": 6.45,
+   "pause_after": [
+    {
+     "after_word": "Bu",
+     "at": 141.39,
+     "len": 0.8
+    }
+   ],
+   "src_syll": 26
+  },
+  "src": "Bu misyonun onlar tarafından eda edilmesi için çok önemli bir esastır."
+ },
+ {
+  "id": 18,
+  "start": 147.58,
+  "end": 163.08,
+  "timing": {
+   "speech_start": 148.15,
+   "speech_end": 163.07,
+   "speaking_s": 10.47,
+   "pauses": [
+    [
+     3.98,
+     0.97
+    ],
+    [
+     6.94,
+     0.74
+    ],
+    [
+     10.55,
+     0.34
+    ],
+    [
+     12.76,
+     2.4
+    ]
+   ],
+   "pace_syll_s": 5.64,
+   "pause_after": [
+    {
+     "after_word": "eden",
+     "at": 151.56,
+     "len": 0.97
+    },
+    {
+     "after_word": "gibi",
+     "at": 154.52,
+     "len": 0.74
+    },
+    {
+     "after_word": "hesabıyla",
+     "at": 158.13,
+     "len": 0.34
+    },
+    {
+     "after_word": "sağlam",
+     "at": 160.34,
+     "len": 2.4
+    }
+   ],
+   "src_syll": 59
+  },
+  "src": "Fertler önemli bir vazifeyi temsil eden insanlar, binalardaki statikler gibi bu işin kendi üzerlerine kurulacağı hesabıyla o işi çok sağlam tutmalıdırlar. Evet,"
+ },
+ {
+  "id": 19,
+  "start": 165.78,
+  "end": 179.74,
+  "timing": {
+   "speech_start": 165.78,
+   "speech_end": 179.73,
+   "speaking_s": 9.09,
+   "pauses": [
+    [
+     0.5,
+     0.95
+    ],
+    [
+     2.67,
+     0.61
+    ],
+    [
+     4.47,
+     1.1
+    ],
+    [
+     8.46,
+     1.13
+    ],
+    [
+     10.88,
+     1.07
+    ]
+   ],
+   "pace_syll_s": 5.61,
+   "pause_after": [
+    {
+     "after_word": "bir",
+     "at": 166.28,
+     "len": 0.95
+    },
+    {
+     "after_word": "sani",
+     "at": 168.45,
+     "len": 0.61
+    },
+    {
+     "after_word": "Münşit",
+     "at": 170.25,
+     "len": 1.1
+    },
+    {
+     "after_word": "ederken",
+     "at": 174.24,
+     "len": 1.13
+    },
+    {
+     "after_word": "sizdeki",
+     "at": 176.66,
+     "len": 1.07
+    }
+   ],
+   "src_syll": 51
+  },
+  "src": "Hz. Sani diyelim, Hz. Münşi önemli bir hakikatı sizin üzerinize bina ederken sizdeki mukavemetin bu işe elverişli olup olmadığına bakar."
+ },
+ {
+  "id": 20,
+  "start": 180.76,
+  "end": 201.63,
+  "timing": {
+   "speech_start": 181.22,
+   "speech_end": 201.62,
+   "speaking_s": 16.29,
+   "pauses": [
+    [
+     2.83,
+     1.02
+    ],
+    [
+     8.59,
+     0.73
+    ],
+    [
+     10.38,
+     0.62
+    ],
+    [
+     12.46,
+     0.58
+    ],
+    [
+     15.47,
+     0.79
+    ],
+    [
+     18.03,
+     0.37
+    ]
+   ],
+   "pace_syll_s": 5.65,
+   "pause_after": [
+    {
+     "after_word": "benim",
+     "at": 183.59,
+     "len": 1.02
+    },
+    {
+     "after_word": "çoluk",
+     "at": 189.35,
+     "len": 0.73
+    },
+    {
+     "after_word": "benim",
+     "at": 191.14,
+     "len": 0.62
+    },
+    {
+     "after_word": "benim",
+     "at": 193.22,
+     "len": 0.58
+    },
+    {
+     "after_word": "da",
+     "at": 196.23,
+     "len": 0.79
+    },
+    {
+     "after_word": "bozuk",
+     "at": 198.79,
+     "len": 0.37
+    }
+   ],
+   "src_syll": 92
+  },
+  "src": "Böyle benim makamım, benim mansıbım, benim endişelerim, benim korkularım, benim evlad u iyalim, benim çoluk çocuğum, benim payem, benim tenperverliğim mülahazalarına kapılmışsa insanlar, bu çürük, bu bozuk mukavemet, o önemli misyonu taşımayacağından dolayı"
+ },
+ {
+  "id": 21,
+  "start": 202.6,
+  "end": 205.56,
+  "keep_original": true,
+  "note": "Quran verse (Fatir 35:16) kept in his original voice. Subtitle: «Кааласа, силерди кетирип, жаңы бир жаратылышты алып келет».",
+  "timing": {
+   "speech_start": 202.6,
+   "speech_end": 205.53,
+   "speaking_s": 2.93,
+   "pauses": [],
+   "pace_syll_s": 0.0,
+   "src_syll": 0
+  },
+  "src": "إِنْ يَشَأْ يُذْهِبْكُمْ وَيَأْتِ بِخَلْقٍ جَدِيدٍ"
+ },
+ {
+  "id": 22,
+  "start": 206.3,
+  "end": 220.82,
+  "timing": {
+   "speech_start": 206.3,
+   "speech_end": 220.81,
+   "speaking_s": 10.77,
+   "pauses": [
+    [
+     1.45,
+     0.7
+    ],
+    [
+     3.89,
+     0.47
+    ],
+    [
+     5.98,
+     1.07
+    ],
+    [
+     8.97,
+     0.33
+    ],
+    [
+     10.84,
+     1.17
+    ]
+   ],
+   "pace_syll_s": 5.39,
+   "pause_after": [
+    {
+     "after_word": "taze",
+     "at": 207.75,
+     "len": 0.7
+    },
+    {
+     "after_word": "pas",
+     "at": 210.19,
+     "len": 0.47
+    },
+    {
+     "after_word": "işlerine",
+     "at": 212.28,
+     "len": 1.07
+    },
+    {
+     "after_word": "hiç",
+     "at": 215.27,
+     "len": 0.33
+    },
+    {
+     "after_word": "sarsıntı",
+     "at": 217.14,
+     "len": 1.17
+    }
+   ],
+   "src_syll": 58
+  },
+  "src": "sizi götürür daha taze ruhlarına pas bulaşmamış, içlerine kir girmemiş, çürümeyi hiç tatmamış, hiç sarsıntı yaşamamış, granit gibi insanların üzerine bina eder."
+ },
+ {
+  "id": 23,
+  "start": 220.82,
+  "end": 223.28,
+  "timing": {
+   "speech_start": 220.82,
+   "speech_end": 223.17,
+   "speaking_s": 2.35,
+   "pauses": [],
+   "pace_syll_s": 5.11,
+   "pause_after": [],
+   "src_syll": 12
+  },
+  "src": "Çünkü onlar emniyet vaat ederler."
+ },
+ {
+  "id": 24,
+  "start": 224.7,
+  "end": 227.28,
+  "timing": {
+   "speech_start": 224.7,
+   "speech_end": 226.94,
+   "speaking_s": 2.24,
+   "pauses": [],
+   "pace_syll_s": 5.8,
+   "pause_after": [],
+   "src_syll": 13
+  },
+  "src": "Yüzen, gezenler nasibini alamazlar."
+ },
+ {
+  "id": 25,
+  "start": 227.7,
+  "end": 246.42,
+  "timing": {
+   "speech_start": 227.7,
+   "speech_end": 246.41,
+   "speaking_s": 13.19,
+   "pauses": [
+    [
+     1.33,
+     0.72
+    ],
+    [
+     3.62,
+     0.89
+    ],
+    [
+     7.83,
+     1.27
+    ],
+    [
+     10.85,
+     0.82
+    ],
+    [
+     12.35,
+     0.45
+    ],
+    [
+     13.54,
+     0.74
+    ],
+    [
+     16.44,
+     0.63
+    ]
+   ],
+   "pace_syll_s": 5.46,
+   "pause_after": [
+    {
+     "after_word": "de",
+     "at": 229.03,
+     "len": 0.72
+    },
+    {
+     "after_word": "zaman",
+     "at": 231.32,
+     "len": 0.89
+    },
+    {
+     "after_word": "bir",
+     "at": 235.53,
+     "len": 1.27
+    },
+    {
+     "after_word": "meylu",
+     "at": 238.55,
+     "len": 0.82
+    },
+    {
+     "after_word": "bir",
+     "at": 240.05,
+     "len": 0.45
+    },
+    {
+     "after_word": "bir",
+     "at": 241.24,
+     "len": 0.74
+    },
+    {
+     "after_word": "gitmesine",
+     "at": 244.14,
+     "len": 0.63
+    }
+   ],
+   "src_syll": 72
+  },
+  "src": "Tepenize kadar gelir de tam yakalayacağınız zaman bir yerinizdeki bir pas, bir yerinizdeki bir çürüklük, bir dünyaya meyl u muhabbet, bir zaaf, bir boşluk o devlet kuşunun uçup gitmesine sebebiyet verebilir."
+ },
+ {
+  "id": 26,
+  "start": 248.14,
+  "end": 251.38,
+  "keep_original": true,
+  "note": "Arabic dua kept in his original voice. Subtitle: «Алла бизди да, силерди да сактасын».",
+  "timing": {
+   "speech_start": 248.87,
+   "speech_end": 251.37,
+   "speaking_s": 1.64,
+   "pauses": [
+    [
+     1.63,
+     0.86
+    ]
+   ],
+   "pace_syll_s": 5.49,
+   "src_syll": 9
+  },
+  "src": "Hafizanallah ve iyyakum"
+ }
+]

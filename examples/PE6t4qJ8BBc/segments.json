@@ -1,0 +1,809 @@
+[
+ {
+  "id": 1,
+  "start": 9.1,
+  "end": 24.95,
+  "timing": {
+   "speech_start": 9.1,
+   "speech_end": 24.06,
+   "speaking_s": 12.72,
+   "pauses": [
+    [
+     2.51,
+     0.73
+    ],
+    [
+     9.29,
+     1.03
+    ],
+    [
+     12.12,
+     0.48
+    ]
+   ],
+   "pace_syll_s": 5.42,
+   "src_syll": 69
+  },
+  "src": "Aslında bir mü'minin hedefinde her gün; bir, Allah'la münasebetleri açısından, bir de esasen topluma karşı sorumlulukları açısından, derinleşmeye doğru esasen öyle bir cehd, öyle bir gayret olmalı."
+ },
+ {
+  "id": 2,
+  "start": 25.0,
+  "end": 31.25,
+  "timing": {
+   "speech_start": 25.0,
+   "speech_end": 31.24,
+   "speaking_s": 5.75,
+   "pauses": [
+    [
+     5.5,
+     0.49
+    ]
+   ],
+   "pace_syll_s": 6.43,
+   "src_syll": 37
+  },
+  "src": "Yani sizin sorumluluğunuzun içinde olan mesele, Allah'la münasebetlerimiz açısından çok önemli."
+ },
+ {
+  "id": 3,
+  "start": 31.3,
+  "end": 37.25,
+  "timing": {
+   "speech_start": 31.3,
+   "speech_end": 37.24,
+   "speaking_s": 5.48,
+   "pauses": [
+    [
+     2.93,
+     0.46
+    ]
+   ],
+   "pace_syll_s": 5.29,
+   "src_syll": 29
+  },
+  "src": "«Hel min mezîd» abidesi gibi. Hazreti Pîr Âyetü'l-Kübrâ'sında o dersi veriyor bize."
+ },
+ {
+  "id": 4,
+  "start": 37.3,
+  "end": 44.15,
+  "timing": {
+   "speech_start": 37.3,
+   "speech_end": 42.86,
+   "speaking_s": 5.56,
+   "pauses": [],
+   "pace_syll_s": 3.78,
+   "src_syll": 21
+  },
+  "src": "«Hel min mezîd» — daha yok mu? İmanda derinleşmeye doyma bilmeyen,"
+ },
+ {
+  "id": 5,
+  "start": 44.2,
+  "end": 56.85,
+  "timing": {
+   "speech_start": 44.2,
+   "speech_end": 56.25,
+   "speaking_s": 10.73,
+   "pauses": [
+    [
+     1.41,
+     0.31
+    ],
+    [
+     4.91,
+     0.28
+    ],
+    [
+     8.69,
+     0.73
+    ]
+   ],
+   "pace_syll_s": 5.22,
+   "src_syll": 56
+  },
+  "src": "bir gün böyle tam İsmail Hakkı Bursevî gibi, Şah-ı Geylânî gibi, Hasan Şâzilî gibi, Muhammed Bahâuddin Nakşibendî gibi, oturdukları yerde bir yönüyle bir çeşit…"
+ },
+ {
+  "id": 6,
+  "start": 56.9,
+  "end": 59.15,
+  "timing": {
+   "speech_start": 56.9,
+   "speech_end": 59.14,
+   "speaking_s": 2.24,
+   "pauses": [],
+   "pace_syll_s": 7.14,
+   "src_syll": 16
+  },
+  "src": "Allah Resûlü'nün, en azından buyurduğu gibi:"
+ },
+ {
+  "id": 7,
+  "start": 59.2,
+  "end": 63.75,
+  "keep_original": true,
+  "note": "Hadith (Muslim, Iman): Arabic kept in his voice. Subtitle: «Ал — нур, мен Аны кантип көрөйүн?.. Мен бир нур көрдүм».",
+  "timing": {
+   "speech_start": 59.2,
+   "speech_end": 63.74,
+   "speaking_s": 3.72,
+   "pauses": [
+    [
+     3.42,
+     0.82
+    ]
+   ],
+   "pace_syll_s": 2.96,
+   "src_syll": 11
+  },
+  "src": "Nûrun ennâ erâh… raeytu nûran"
+ },
+ {
+  "id": 8,
+  "start": 63.8,
+  "end": 68.95,
+  "timing": {
+   "speech_start": 63.8,
+   "speech_end": 68.81,
+   "speaking_s": 5.01,
+   "pauses": [],
+   "pace_syll_s": 4.59,
+   "src_syll": 23
+  },
+  "src": "etrafı kaplamış bir nur olarak gördüm. Şiddet-i zuhûrundan muhtefî."
+ },
+ {
+  "id": 9,
+  "start": 69.0,
+  "end": 80.95,
+  "timing": {
+   "speech_start": 69.01,
+   "speech_end": 80.6,
+   "speaking_s": 10.7,
+   "pauses": [
+    [
+     4.51,
+     0.89
+    ]
+   ],
+   "pace_syll_s": 4.3,
+   "src_syll": 46
+  },
+  "src": "Fakat bir yönüyle de belki, onun — nasıl diyeyim ben — hakikatinin dışında bir hakikat yoktu. Diğerleri hepsi zılden, gölgeden ibaretti."
+ },
+ {
+  "id": 10,
+  "start": 81.0,
+  "end": 91.45,
+  "timing": {
+   "speech_start": 81.0,
+   "speech_end": 89.85,
+   "speaking_s": 8.4,
+   "pauses": [
+    [
+     1.41,
+     0.45
+    ]
+   ],
+   "pace_syll_s": 4.64,
+   "src_syll": 39
+  },
+  "src": "Bu mülâhazada bir mahzur yok. Hazreti Pîr de: bütün varlık, vücut, O'nun vücudunun gölgesinin gölgesinin gölgesidir."
+ },
+ {
+  "id": 11,
+  "start": 91.5,
+  "end": 96.25,
+  "timing": {
+   "speech_start": 91.5,
+   "speech_end": 96.24,
+   "speaking_s": 4.45,
+   "pauses": [
+    [
+     4.02,
+     0.29
+    ]
+   ],
+   "pace_syll_s": 4.94,
+   "src_syll": 22
+  },
+  "src": "Bu ufka ulaşma gayreti içinde olma, «hel min mezîd» insanının."
+ },
+ {
+  "id": 12,
+  "start": 96.3,
+  "end": 101.95,
+  "timing": {
+   "speech_start": 96.3,
+   "speech_end": 101.12,
+   "speaking_s": 4.48,
+   "pauses": [
+    [
+     2.26,
+     0.34
+    ]
+   ],
+   "pace_syll_s": 5.36,
+   "src_syll": 24
+  },
+  "src": "E ne yapacak bu insan? Namazını öyle bir derinlik içinde kılacak."
+ },
+ {
+  "id": 13,
+  "start": 102.0,
+  "end": 110.15,
+  "timing": {
+   "speech_start": 102.0,
+   "speech_end": 108.9,
+   "speaking_s": 6.49,
+   "pauses": [
+    [
+     3.77,
+     0.41
+    ]
+   ],
+   "pace_syll_s": 5.39,
+   "src_syll": 35
+  },
+  "src": "Zira onca kötülük adına derinleşmiş insanlara karşı mevcut sığlığımızla mücadele edemeyiz."
+ },
+ {
+  "id": 14,
+  "start": 110.2,
+  "end": 126.15,
+  "timing": {
+   "speech_start": 110.2,
+   "speech_end": 126.14,
+   "speaking_s": 13.44,
+   "pauses": [
+    [
+     2.6,
+     0.43
+    ],
+    [
+     5.36,
+     0.36
+    ],
+    [
+     8.42,
+     0.71
+    ],
+    [
+     11.62,
+     0.51
+    ],
+    [
+     15.32,
+     0.49
+    ]
+   ],
+   "pace_syll_s": 5.36,
+   "src_syll": 72
+  },
+  "src": "Onlar dünyevî güç kuvvet itibarıyla, şeytanî stratejiler itibarıyla, münafıkça tavırlar, vur-kaç hesabıyla sizin karşınıza çıkmalarına mukabil, siz o oyunları oynayamazsınız. Çünkü hepsi gayr-ı meşru."
+ },
+ {
+  "id": 15,
+  "start": 126.2,
+  "end": 133.35,
+  "timing": {
+   "speech_start": 126.2,
+   "speech_end": 132.3,
+   "speaking_s": 5.36,
+   "pauses": [
+    [
+     2.29,
+     0.74
+    ]
+   ],
+   "pace_syll_s": 5.6,
+   "src_syll": 30
+  },
+  "src": "Makyavelist mülâhazaların ifadesi onlar. Öyleyse size düşen şey, dinde derinleşme."
+ },
+ {
+  "id": 16,
+  "start": 133.4,
+  "end": 143.05,
+  "timing": {
+   "speech_start": 133.4,
+   "speech_end": 141.96,
+   "speaking_s": 7.59,
+   "pauses": [
+    [
+     2.25,
+     0.66
+    ],
+    [
+     5.03,
+     0.31
+    ]
+   ],
+   "pace_syll_s": 5.93,
+   "src_syll": 45
+  },
+  "src": "Allah'la münasebette kavî hale gelme. Hakikaten kalbinizle O'nun arasında bütün vasıtaların yok olup gitmesini sağlamak."
+ },
+ {
+  "id": 17,
+  "start": 143.1,
+  "end": 151.95,
+  "timing": {
+   "speech_start": 143.1,
+   "speech_end": 151.35,
+   "speaking_s": 7.16,
+   "pauses": [
+    [
+     3.11,
+     0.39
+    ],
+    [
+     6.37,
+     0.7
+    ]
+   ],
+   "pace_syll_s": 4.89,
+   "src_syll": 35
+  },
+  "src": "Namaz bunu yapar, ama namazın namaz olması, daha doğrusu insanın namazlaşması. Oruç bunu yapar."
+ },
+ {
+  "id": 18,
+  "start": 152.0,
+  "end": 161.65,
+  "timing": {
+   "speech_start": 152.0,
+   "speech_end": 161.06,
+   "speaking_s": 8.07,
+   "pauses": [
+    [
+     3.15,
+     0.62
+    ],
+    [
+     7.09,
+     0.37
+    ]
+   ],
+   "pace_syll_s": 5.58,
+   "src_syll": 45
+  },
+  "src": "Bir taraftan Rabbimizle münasebetimiz açısından derinleştikçe derinleşme, derinleştikçe derinleşme, derinleştikçe derinleşme."
+ },
+ {
+  "id": 19,
+  "start": 161.7,
+  "end": 169.95,
+  "timing": {
+   "speech_start": 161.7,
+   "speech_end": 169.2,
+   "speaking_s": 6.53,
+   "pauses": [
+    [
+     2.16,
+     0.65
+    ],
+    [
+     5.34,
+     0.32
+    ]
+   ],
+   "pace_syll_s": 5.05,
+   "src_syll": 33
+  },
+  "src": "O büyük zatlar büyük zatlar olmuşlar. İstidat müsait mi değil mi? Fakat onu biz bilemiyoruz ki."
+ },
+ {
+  "id": 20,
+  "start": 170.0,
+  "end": 178.35,
+  "timing": {
+   "speech_start": 170.0,
+   "speech_end": 178.34,
+   "speaking_s": 7.62,
+   "pauses": [
+    [
+     2.75,
+     0.32
+    ],
+    [
+     7.79,
+     0.4
+    ]
+   ],
+   "pace_syll_s": 5.38,
+   "src_syll": 41
+  },
+  "src": "Cenab-ı Hak nereye alıp götüreceğini kestiremeyiz. Belki alır, Hazreti Şah-ı Geylânî'nin yanına oturtur sizi."
+ },
+ {
+  "id": 21,
+  "start": 178.4,
+  "end": 190.45,
+  "timing": {
+   "speech_start": 178.4,
+   "speech_end": 190.15,
+   "speaking_s": 9.82,
+   "pauses": [
+    [
+     3.86,
+     1.65
+    ],
+    [
+     5.71,
+     0.28
+    ]
+   ],
+   "pace_syll_s": 6.21,
+   "src_syll": 61
+  },
+  "src": "Çağımızda bile bazı kimseleri oturttuğu gibi, Allah'ın izniyle; Muhammed Bahâuddin Nakşibendî Hazretleri'nin yanına oturtur gibi, İmam-ı Rabbânî'nin yanına oturtur."
+ },
+ {
+  "id": 22,
+  "start": 190.5,
+  "end": 193.55,
+  "timing": {
+   "speech_start": 190.5,
+   "speech_end": 193.54,
+   "speaking_s": 2.75,
+   "pauses": [
+    [
+     1.55,
+     0.29
+    ]
+   ],
+   "pace_syll_s": 5.82,
+   "src_syll": 16
+  },
+  "src": "Allah (celle celâluhu)… Allah'ın elinde bir şey."
+ },
+ {
+  "id": 23,
+  "start": 193.6,
+  "end": 205.95,
+  "timing": {
+   "speech_start": 194.14,
+   "speech_end": 205.23,
+   "speaking_s": 10.79,
+   "pauses": [
+    [
+     9.17,
+     0.3
+    ]
+   ],
+   "pace_syll_s": 5.84,
+   "src_syll": 63
+  },
+  "src": "Biz kabiliyetimizin, istidadımızın, iç donanımımızın nereye kadar müsait olduğunu bilmediğimizden dolayı, himmet âlî tutularak, böyle gözlerimiz hep göklerde olmalı."
+ },
+ {
+  "id": 24,
+  "start": 206.0,
+  "end": 214.65,
+  "timing": {
+   "speech_start": 206.0,
+   "speech_end": 213.26,
+   "speaking_s": 6.89,
+   "pauses": [
+    [
+     2.37,
+     0.37
+    ]
+   ],
+   "pace_syll_s": 5.81,
+   "src_syll": 40
+  },
+  "src": "Meleklerin arasında saf tutacağımız mülâhazasıyla oturup kalkmalı, ibadetlerimizi ona göre yapmalı."
+ },
+ {
+  "id": 25,
+  "start": 214.7,
+  "end": 219.85,
+  "timing": {
+   "speech_start": 214.7,
+   "speech_end": 219.01,
+   "speaking_s": 4.31,
+   "pauses": [],
+   "pace_syll_s": 4.41,
+   "src_syll": 19
+  },
+  "src": "Teheccüdsüz geçen gecemizi ölü bir gece saymalıyız."
+ },
+ {
+  "id": 26,
+  "start": 219.9,
+  "end": 224.65,
+  "timing": {
+   "speech_start": 219.9,
+   "speech_end": 223.61,
+   "speaking_s": 3.71,
+   "pauses": [],
+   "pace_syll_s": 4.85,
+   "src_syll": 18
+  },
+  "src": "Evvâbînsiz bir akşamı karanlık bir akşam saymalıyız."
+ },
+ {
+  "id": 27,
+  "start": 224.7,
+  "end": 229.45,
+  "timing": {
+   "speech_start": 224.7,
+   "speech_end": 227.95,
+   "speaking_s": 3.25,
+   "pauses": [],
+   "pace_syll_s": 4.62,
+   "src_syll": 15
+  },
+  "src": "Kuşluksuz bir şeyi güneşsiz bir gün saymalıyız."
+ },
+ {
+  "id": 28,
+  "start": 229.5,
+  "end": 237.55,
+  "timing": {
+   "speech_start": 229.5,
+   "speech_end": 236.89,
+   "speaking_s": 7.08,
+   "pauses": [
+    [
+     2.94,
+     0.31
+    ]
+   ],
+   "pace_syll_s": 4.94,
+   "src_syll": 35
+  },
+  "src": "Ve bunlar bizim eksiğimiz, gediğimiz. Ve sadece bunu böyle yapmakla kendi hesabımıza kalmamalı."
+ },
+ {
+  "id": 29,
+  "start": 237.6,
+  "end": 247.45,
+  "timing": {
+   "speech_start": 237.6,
+   "speech_end": 247.42,
+   "speaking_s": 9.82,
+   "pauses": [],
+   "pace_syll_s": 4.68,
+   "src_syll": 46
+  },
+  "src": "Herkes bir yönüyle kendine göre bir alan kapamalı. Hani altına, gümüşe, bakıra, elmasa alanlar kapanıyor ya, alan kapamalı."
+ },
+ {
+  "id": 30,
+  "start": 247.5,
+  "end": 259.15,
+  "timing": {
+   "speech_start": 247.5,
+   "speech_end": 258.13,
+   "speaking_s": 9.54,
+   "pauses": [
+    [
+     6.05,
+     1.09
+    ]
+   ],
+   "pace_syll_s": 4.72,
+   "src_syll": 45
+  },
+  "src": "Her insan gözüne kestirmeli; haliyle, tavrıyla, davranışıyla, temsiliyle: «Acaba her gün bir tane adamın gönlüne girebilir miyim?"
+ },
+ {
+  "id": 31,
+  "start": 259.2,
+  "end": 263.35,
+  "timing": {
+   "speech_start": 259.21,
+   "speech_end": 261.95,
+   "speaking_s": 2.74,
+   "pauses": [],
+   "pace_syll_s": 6.2,
+   "src_syll": 17
+  },
+  "src": "Bir adamın gönlüne otağımı kurabilir miyim?»"
+ },
+ {
+  "id": 32,
+  "start": 263.4,
+  "end": 270.05,
+  "timing": {
+   "speech_start": 263.4,
+   "speech_end": 269.39,
+   "speaking_s": 4.96,
+   "pauses": [
+    [
+     2.85,
+     1.03
+    ]
+   ],
+   "pace_syll_s": 6.65,
+   "src_syll": 33
+  },
+  "src": "Eğer böyle bir şeye muvaffak olursa… O bunu dilesin. Muvaffak olduğu kadar muvaffak olacak."
+ },
+ {
+  "id": 33,
+  "start": 270.1,
+  "end": 279.35,
+  "timing": {
+   "speech_start": 270.1,
+   "speech_end": 278.77,
+   "speaking_s": 8.25,
+   "pauses": [
+    [
+     3.44,
+     0.42
+    ]
+   ],
+   "pace_syll_s": 6.06,
+   "src_syll": 50
+  },
+  "src": "Fakat Allah (celle celâluhu), niyeti o olduğundan dolayı, her gün bir adamın gönlüne otağını kurmuş gibi, Allah ona sevap ihsan edecektir."
+ },
+ {
+  "id": 34,
+  "start": 279.4,
+  "end": 282.65,
+  "timing": {
+   "speech_start": 279.4,
+   "speech_end": 281.91,
+   "speaking_s": 2.51,
+   "pauses": [],
+   "pace_syll_s": 5.58,
+   "src_syll": 14
+  },
+  "src": "Mü'minin niyeti amelinden hayırlıdır."
+ },
+ {
+  "id": 35,
+  "start": 282.7,
+  "end": 293.45,
+  "timing": {
+   "speech_start": 282.7,
+   "speech_end": 293.23,
+   "speaking_s": 9.93,
+   "pauses": [
+    [
+     4.66,
+     0.6
+    ]
+   ],
+   "pace_syll_s": 5.54,
+   "src_syll": 55
+  },
+  "src": "Yani bir, Rabbimizle münasebetlerimiz açısından derinleşmeli imanda; O'nun gerçekten bir güç kaynağı, bir kuvvet kaynağı olduğunu… onu o hale getirmeli."
+ },
+ {
+  "id": 36,
+  "start": 293.5,
+  "end": 296.95,
+  "timing": {
+   "speech_start": 293.73,
+   "speech_end": 295.94,
+   "speaking_s": 2.21,
+   "pauses": [],
+   "pace_syll_s": 4.07,
+   "src_syll": 9
+  },
+  "src": "O mevzuda zirveleşmeli."
+ },
+ {
+  "id": 37,
+  "start": 297.0,
+  "end": 310.35,
+  "timing": {
+   "speech_start": 297.0,
+   "speech_end": 309.54,
+   "speaking_s": 10.15,
+   "pauses": [
+    [
+     3.11,
+     0.58
+    ],
+    [
+     6.97,
+     0.47
+    ],
+    [
+     8.39,
+     1.05
+    ],
+    [
+     11.88,
+     0.29
+    ]
+   ],
+   "pace_syll_s": 5.02,
+   "src_syll": 51
+  },
+  "src": "Yoksa hafizanallah — basit bir tabirle ifade edeceğim — niyetinde zirveleşme olmayan bir insan hayatında — bağışlayın — zırvalaşmadan kurtulamaz."
+ },
+ {
+  "id": 38,
+  "start": 310.4,
+  "end": 313.95,
+  "timing": {
+   "speech_start": 310.4,
+   "speech_end": 313.34,
+   "speaking_s": 2.63,
+   "pauses": [
+    [
+     2.35,
+     0.31
+    ]
+   ],
+   "pace_syll_s": 4.56,
+   "src_syll": 12
+  },
+  "src": "Evet. İnşallah bağışlamışsınızdır."
+ },
+ {
+  "id": 39,
+  "start": 314.0,
+  "end": 325.55,
+  "timing": {
+   "speech_start": 314.0,
+   "speech_end": 324.87,
+   "speaking_s": 7.48,
+   "pauses": [
+    [
+     1.29,
+     1.14
+    ],
+    [
+     2.95,
+     0.65
+    ],
+    [
+     4.41,
+     0.59
+    ],
+    [
+     7.17,
+     0.54
+    ],
+    [
+     7.88,
+     0.47
+    ]
+   ],
+   "pace_syll_s": 4.95,
+   "src_syll": 37
+  },
+  "src": "Bir diğer taraftan da siz bir yönüyle Allah'ı insanlara sevdirirseniz, Allah da (celle celâluhu) sizi sever."
+ },
+ {
+  "id": 40,
+  "start": 325.6,
+  "end": 330.15,
+  "keep_original": true,
+  "note": "Arabic, kept in his voice. Subtitle: «Алланы Анын пенделерине сүйдүргүлө, Алла да силерди сүйөт».",
+  "timing": {
+   "speech_start": 325.62,
+   "speech_end": 330.12,
+   "speaking_s": 4.5,
+   "pauses": [],
+   "pace_syll_s": 3.56,
+   "src_syll": 16
+  },
+  "src": "Habbibullâhe ilâ ibâdihî, yuhbibkumullah"
+ },
+ {
+  "id": 41,
+  "start": 330.2,
+  "end": 336.5,
+  "timing": {
+   "speech_start": 330.22,
+   "speech_end": 334.1,
+   "speaking_s": 3.88,
+   "pauses": [],
+   "pace_syll_s": 4.64,
+   "src_syll": 18
+  },
+  "src": "Allah'ı kullarına sevdirin ki Allah da sizi sevsin."
+ }
+]
