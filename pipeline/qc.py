@@ -52,8 +52,9 @@ class ASR:
         self.kind = "whisper" if info(lang)["whisper"] else "mms"
         if self.kind == "whisper":
             from transformers import pipeline
+            # float32: Whisper in float16 on Apple GPUs returns nothing ('!')
             self.p = pipeline("automatic-speech-recognition", model=cfg("WHISPER_MODEL"), device=self.dev,
-                              torch_dtype=torch.float16 if self.dev == "mps" else torch.float32)
+                              torch_dtype=torch.float32)
         else:
             from transformers import AutoProcessor, Wav2Vec2ForCTC
             m = cfg("MMS_MODEL")
@@ -191,6 +192,12 @@ if __name__ == "__main__":
             fit = [k for k, v in qc.items() if any(f.startswith(("too long", "too short")) for f in v["flags"])]
             garbled = [k for k, v in qc.items() if any(f.startswith("words") for f in v["flags"])
                        and k not in fit and tried.get(k, 0) < 1]
+            if len(garbled) > max(2, len(qc) // 2):
+                # most lines "garbled" means the speech recognition failed, not the voice: do not spend
+                # credits reading everything again; flag them for a person instead
+                print(f"{len(garbled)} of {len(qc)} lines look garbled: the check itself is probably wrong, "
+                      f"so nothing is read again (listen to a few lines)", flush=True)
+                garbled = []
             if not fit and not garbled:
                 break
             print(f"closed loop round {rnd + 1}: {len(fit)} lines to refit, {len(garbled)} to read again", flush=True)
