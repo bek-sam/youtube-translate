@@ -63,6 +63,12 @@ if not words:
     asr = pipeline("automatic-speech-recognition", model=cfg("WHISPER_MODEL"),
                    device="mps" if torch.backends.mps.is_available() else "cpu")
     lang = cfg("SRC_LANG")
+    if lang == "auto":   # YouTube lists no language: Whisper detects it from the first 30 s
+        feats = asr.feature_extractor(x[:30 * 16000].astype(np.float32), sampling_rate=16000,
+                                      return_tensors="pt").input_features.to(asr.model.device, asr.model.dtype)
+        lang = asr.tokenizer.decode(asr.model.detect_language(feats)[0]).strip("<|>")
+        open(f"{I}/src_lang.txt", "w").write(lang)
+        print(f"source language detected by Whisper: {lang}", flush=True)
     step = 30 * 16000
     for a in range(0, len(x), step):
         r = asr(x[a:a + step].astype(np.float32), return_timestamps="word",

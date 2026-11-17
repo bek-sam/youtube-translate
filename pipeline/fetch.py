@@ -16,23 +16,52 @@ from common import ROOT, cfg, ffmpeg, ffmpeg_bin, video_dir, video_id
 url = sys.argv[1]
 I = video_dir(url)
 os.makedirs(I, exist_ok=True)
-src_lang = cfg("SRC_LANG")
 clip = os.environ.get("CLIP", "")
 
 
-def download(dest):
-    ytdlp = shutil.which("yt-dlp", path=os.path.join(ROOT, ".venv", "bin")) or shutil.which("yt-dlp")
-    if not ytdlp:
+def ytdlp_bin():
+    y = shutil.which("yt-dlp", path=os.path.join(ROOT, ".venv", "bin")) or shutil.which("yt-dlp")
+    if not y:
         sys.exit("yt-dlp not found: run setup.sh")
+    return y
+
+
+def source_language():
+    """SRC_LANG, or with SRC_LANG=auto the language YouTube lists for the video ('' if it lists none:
+    then words.py lets Whisper detect it)."""
+    if os.path.exists(f"{I}/src_lang.txt"):
+        return open(f"{I}/src_lang.txt").read().strip()
+    lang = cfg("SRC_LANG")
+    if lang == "auto":
+        r = subprocess.run([ytdlp_bin(), "--skip-download", "--no-playlist", "--print", "%(language)s", url],
+                           capture_output=True, text=True)
+        lang = (r.stdout.strip().splitlines() or [""])[-1].split("-")[0].lower()
+        lang = "" if lang in ("na", "none") else lang
+        print(f"source language from YouTube: {lang or 'not listed (Whisper will detect it)'}")
+    if lang:
+        open(f"{I}/src_lang.txt", "w").write(lang)
+    return lang
+
+
+src_lang = source_language()
+
+
+def download(dest):
+    ytdlp = ytdlp_bin()
+    subs = ["--write-subs", "--write-auto-subs", "--sub-langs", f"{src_lang},{src_lang}-orig", "--sub-format", "vtt"] \
+        if src_lang else []
     cmd = [ytdlp, "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4", "-o", f"{dest}/src.%(ext)s",
            "--ffmpeg-location", os.path.dirname(ffmpeg_bin()),
-           "--write-subs", "--write-auto-subs", "--sub-langs", f"{src_lang},{src_lang}-orig", "--sub-format", "vtt",
-           "--write-description", "--write-info-json", "--no-playlist", "--no-progress", url]
+           *subs, "--write-description", "--write-info-json", "--no-playlist", "--no-progress", url]
     if shutil.which("node"):
         cmd[1:1] = ["--js-runtimes", "node", "--remote-components", "ejs:github"]
     if os.environ.get("YTDLP_COOKIES_BROWSER"):
         cmd[1:1] = ["--cookies-from-browser", os.environ["YTDLP_COOKIES_BROWSER"]]
     r = subprocess.run(cmd)
+    if (r.returncode != 0 or not os.path.exists(f"{dest}/src.mp4")) and subs:
+        # YouTube often refuses captions (HTTP 429) while the video itself downloads fine: go on without them
+        print("download with captions failed: trying again without captions (Whisper will transcribe)", flush=True)
+        r = subprocess.run([c for c in cmd if c not in subs])
     if r.returncode != 0 or not os.path.exists(f"{dest}/src.mp4"):
         sys.exit("Download failed. If YouTube asks you to sign in, run again with your browser's cookies:\n"
                  "  YTDLP_COOKIES_BROWSER=chrome ./dub_video.sh <url>")

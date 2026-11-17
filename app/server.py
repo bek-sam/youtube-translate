@@ -31,6 +31,7 @@ class Job(BaseModel):
     mode: str = "auto"          # auto | prep | go | redo
     clip: str = ""
     content: str = "general"
+    src_lang: str = "auto"      # language of the video; auto = YouTube's listing, else Whisper detects it
     redo: str = ""              # with mode=redo: line ids, e.g. "3,10"
 
 
@@ -45,7 +46,7 @@ def worker():
             cmd += ["--redo", j["redo"]]
         if j["clip"]:
             cmd += ["--clip", j["clip"]]
-        env = dict(os.environ, CONTENT=j["content"])
+        env = dict(os.environ, CONTENT=j["content"], SRC_LANG=j.get("src_lang") or "auto")
         with open(j["log"], "w") as log:
             r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env, cwd=ROOT)
         j["status"] = "done" if r.returncode == 0 else "failed"
@@ -63,7 +64,9 @@ def add_job(job: Job):
     if job.clip and not re.fullmatch(r"\d+(\.\d+)?-\d+(\.\d+)?", job.clip):
         raise HTTPException(400, "clip must look like 60-150")
     with LOCK:
-        n = len(JOBS) + 1
+        # continue after the logs already on disk, so a restart never overwrites an old job's log
+        done = [int(f[:-4]) for f in os.listdir(LOGS) if f.endswith(".log") and f[:-4].isdigit()]
+        n = max([len(JOBS)] + done) + 1
         vid = video_id(job.url) + (f"@{job.clip}" if job.clip else "")
         j = dict(job.model_dump(), id=n, video=vid, status="queued", log=os.path.join(LOGS, f"{n}.log"))
         JOBS.append(j)

@@ -36,11 +36,14 @@ LANGS=$($PY -c "import sys; sys.path.insert(0, '$P'); from common import tgt_lan
 [ -n "$ONE" ] && LANGS=$ONE
 DIR=$($PY -c "import sys; sys.path.insert(0, '$P'); from common import video_dir; print(video_dir(sys.argv[1]))" "$URL")
 step() { echo "\n== $1"; }
+# the video's language once fetch.py / words.py found it (SRC_LANG=auto): every later step reads it
+src() { [ -f $DIR/src_lang.txt ] && export SRC_LANG=$(cat $DIR/src_lang.txt) || true; }
 lname() { $PY -c "import sys; sys.path.insert(0, '$P'); from langs import name; print(name(sys.argv[1]))" "$1"; }
 
 prep() {
   step "1/6 download and split the voice from the background"
   $PY $P/fetch.py "$URL"
+  src
   ID=${DIR:t}
   if [ -d $ROOT/examples/$ID ] && [ ! -f $DIR/segments.json ]; then
     echo "using the reviewed lines and translation from examples/$ID"
@@ -53,6 +56,8 @@ prep() {
   fi
   step "2/6 word timings"
   [ -f $DIR/words.json ] || $PY $P/words.py $DIR
+  src
+  echo "source language: $(lname $(cfg SRC_LANG))"
   step "3/6 speakers"
   [ -f $DIR/segments.json ] || $PY $P/speakers.py $DIR
   step "4/6 split into lines (Claude)"
@@ -71,6 +76,7 @@ prep() {
 }
 
 voice() {
+  src
   for L in ${=LANGS}; do
     export TGT_LANG=$L
     [ -f $DIR/lang/$L/translation.json ] || { echo "Run part 1 first for $L: ./dub_video.sh $URL --langs $L"; exit 1; }
