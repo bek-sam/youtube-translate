@@ -32,8 +32,18 @@ def norm(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+# Cyrillic -> Latin, so that a recogniser that mixes the two alphabets (Meta MMS writes "жыl" for "жыл")
+# is not counted as wrong words
+_CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяңөүқғһұәіџј",
+                "abvgdeejziiklmnoprstufhccwwqyqeuanoukghuaijj"))   # one letter each: a CER stays a CER
+
+
+def latin(t):
+    return "".join(_CYR.get(c, c) for c in t)
+
+
 def cer(ref, hyp):
-    r, h = norm(ref).replace(" ", ""), norm(hyp).replace(" ", "")
+    r, h = latin(norm(ref)).replace(" ", ""), latin(norm(hyp)).replace(" ", "")
     if not r:
         return 0.0
     prev = list(range(len(h) + 1))
@@ -128,7 +138,10 @@ def check_all(ids=None):
             heard_cmp = heard
         c = cer(ref, heard_cmp)
         flags = []
-        if c > MAX_CER:
+        # one wrong letter in "Ооба" is already 25%: very short lines get a looser limit
+        n = len(norm(ref).replace(" ", ""))
+        limit = MAX_CER if n >= 12 else min(0.6, MAX_CER * 2)
+        if c > limit:
             flags.append(f"words may be garbled (CER {c:.2f})")
         if ratio > LONG:
             flags.append(f"too long (x{ratio:.2f})")

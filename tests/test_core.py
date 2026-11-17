@@ -76,3 +76,12 @@ def test_speaker_at():
     turns = [[0, 5, "A"], [5, 12, "B"]]
     assert speaker_at(turns, 3, 11) == "B"
     assert speaker_at([], 0, 1) is None
+
+
+def test_cer_mixed_alphabets(tmp_path, monkeypatch):
+    import importlib, sys as _s
+    monkeypatch.setattr(_s, "argv", ["qc.py", str(tmp_path)])
+    qc = importlib.import_module("qc")
+    assert qc.cer("кош келиңиз", "кош келиңиз") == 0
+    assert qc.cer("он жыл өттү", "on жыl өтtү") < 0.15      # same words, alphabets mixed
+    assert qc.cer("Мына", "Келди") > 0.5
