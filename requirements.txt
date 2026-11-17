@@ -6,3 +6,7 @@ numpy
 torch
 transformers>=4.40   # Whisper, only when a video has no automatic captions
 yt-dlp
+fastapi              # the local web app (app/server.py)
+uvicorn[standard]
+ocrmac; sys_platform == "darwin"   # on-screen text (experimental)
+pytest

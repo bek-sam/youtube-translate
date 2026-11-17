@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dub studio</title>
+<style>
+:root { --bg:#f7f7f5; --card:#fff; --ink:#1c1c1a; --muted:#6b6b66; --line:#e3e2dd; --accent:#2f6fde; --warn:#b5530b; --ok:#2e7d4f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151513; --card:#1f1f1c; --ink:#ececE8; --muted:#9b9b94; --line:#33332f; --accent:#7aa7ff; --warn:#f0a35e; --ok:#6fcf97; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, system-ui, sans-serif; }
+main { max-width:1000px; margin:0 auto; padding:24px 16px 60px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 10px; }
+.sub { color:var(--muted); margin:0 0 20px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+input[type=text], select, textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--ink); font:inherit; }
+.row { display:flex; gap:12px; flex-wrap:wrap; } .row > div { flex:1; min-width:180px; }
+.langs { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:4px 10px; max-height:180px; overflow:auto; border:1px solid var(--line); border-radius:7px; padding:8px; }
+.langs label { margin:0; color:var(--ink); font-size:14px; display:flex; gap:6px; align-items:center; }
+.eng { color:var(--muted); font-size:11px; }
+button { background:var(--accent); color:#fff; border:0; border-radius:7px; padding:9px 16px; font:inherit; cursor:pointer; }
+button.ghost { background:transparent; color:var(--accent); border:1px solid var(--line); padding:5px 10px; }
+pre { background:var(--bg); border:1px solid var(--line); border-radius:7px; padding:10px; max-height:260px; overflow:auto; font-size:12px; white-space:pre-wrap; }
+.st { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); }
+.st.done { color:var(--ok); } .st.failed { color:var(--warn); } .st.running { color:var(--accent); }
+.flag { color:var(--warn); font-size:13px; } a { color:var(--accent); }
+table { width:100%; border-collapse:collapse; font-size:14px; } td { border-top:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+.src { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dub studio</h1>
+  <p class="sub">One YouTube link → the same video in other languages, each speaker in their own voice, timed to the original.</p>
+
+  <div class="card">
+    <label for="url">YouTube link (or video id)</label>
+    <input type="text" id="url" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="row">
+      <div><label for="mode">Mode</label>
+        <select id="mode"><option value="auto">Automatic (checks flag lines for you)</option><option value="prep">Stop for my review first</option><option value="go">Voice a reviewed video</option></select></div>
+      <div><label for="content">Content</label>
+        <select id="content"><option value="general">General video</option><option value="vaaz">Sermon (keep Arabic quotations)</option></select></div>
+      <div><label for="clip">Only part (seconds, optional)</label><input type="text" id="clip" placeholder="60-150"></div>
+    </div>
+    <label>Languages <input type="text" id="lfilter" placeholder="filter..." style="width:160px;padding:3px 8px;margin-left:8px"></label>
+    <div class="langs" id="langs"></div>
+    <p style="margin:14px 0 0"><button id="go">Dub it</button> <span id="msg" class="flag"></span></p>
+  </div>
+
+  <h2>Jobs</h2><div id="jobs"></div>
+  <h2>Videos</h2><div id="videos"></div>
+  <div id="editor"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let LANGS = [];
+async function api(p, o) { const r = await fetch(p, o); if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }
+
+async function loadLangs() {
+  LANGS = await api("/api/languages");
+  drawLangs();
+}
+function drawLangs() {
+  const f = $("#lfilter").value.toLowerCase();
+  const picked = new Set([...document.querySelectorAll(".langs input:checked")].map(i => i.value));
+  $("#langs").innerHTML = LANGS.filter(l => !f || l.name.toLowerCase().includes(f) || l.code.startsWith(f)).map(l =>
+    `<label><input type="checkbox" value="${l.code}" ${picked.has(l.code) ? "checked" : ""}> ${esc(l.name)} <span class="eng">${l.engine === "omnivoice" ? "local" : "11labs"}</span></label>`).join("");
+}
+$("#lfilter").oninput = drawLangs;
+
+$("#go").onclick = async () => {
+  const langs = [...document.querySelectorAll(".langs input:checked")].map(i => i.value);
+  try {
+    await api("/api/jobs", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({url: $("#url").value.trim(), langs, mode: $("#mode").value, clip: $("#clip").value.trim(), content: $("#content").value})});
+    $("#msg").textContent = ""; refresh();
+  } catch (e) { $("#msg").textContent = e.message; }
+};
+
+async function refresh() {
+  const jobs = await api("/api/jobs");
+  $("#jobs").innerHTML = jobs.length ? "" : '<p class="sub">No jobs yet.</p>';
+  for (const j of jobs.slice().reverse()) {
+    const d = document.createElement("div"); d.className = "card";
+    d.innerHTML = `<b>#${j.id} ${esc(j.video)}</b> → ${j.langs.join(", ")} · ${j.mode} <span class="st ${j.status}">${j.status}</span><pre id="log${j.id}"></pre>`;
+    $("#jobs").appendChild(d);
+    fetch(`/api/jobs/${j.id}/log`).then(r => r.text()).then(t => { const p = $("#log" + j.id); p.textContent = t; p.scrollTop = 1e9; });
+  }
+  const vids = await api("/api/videos");
+  $("#videos").innerHTML = vids.map(v => `<div class="card"><b>${esc(v.id)}</b>
+    ${v.files.map(f => ` · <a href="/files/${v.id}/${f}">${esc(f)}</a>`).join("")}
+    <table>${v.langs.map(l => `<tr><td>${esc(l.name)}</td>
+      <td>${l.timing ? `${l.timing["start_within_0.3"]}/${l.timing.phrases} phrases on time` : "not voiced yet"}
+      ${l.flagged ? `<span class="flag"> · ${l.flagged} flagged</span>` : ""}</td>
+      <td>${l.files.map(f => `<a href="/files/${v.id}/lang/${l.code}/dub/${f}">${esc(f)}</a>`).join("<br>")}</td>
+      <td><button class="ghost" onclick="edit('${v.id}','${l.code}')">lines</button></td></tr>`).join("")}</table></div>`).join("");
+}
+
+async function edit(vid, lang) {
+  const lines = await api(`/api/videos/${vid}/${lang}/lines`);
+  $("#editor").innerHTML = `<h2>${esc(vid)} · ${lang} lines</h2><div class="card"><table>${lines.map(L => L.keep ? "" : `<tr>
+    <td style="width:40px">${L.id}</td><td><div class="src">${esc(L.speaker)} · ${esc(L.src)}</div>
+    <textarea rows="2" id="t${L.id}">${esc(L.dub)}</textarea>
+    ${L.flags.length ? `<div class="flag">⚠ ${esc(L.flags.join("; "))}${L.heard ? ` — heard: «${esc(L.heard)}»` : ""}</div>` : ""}</td>
+    <td style="width:90px"><button class="ghost" onclick="save('${vid}','${lang}',${L.id})">save + redo</button></td></tr>`).join("")}</table></div>`;
+  $("#editor").scrollIntoView({behavior: "smooth"});
+}
+async function save(vid, lang, id) {
+  try {
+    await api(`/api/videos/${vid}/${lang}/lines/${id}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text: $("#t" + id).value})});
+    const [base, clip] = vid.split("@");
+    await api("/api/jobs", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({url: base, langs: [lang], mode: "redo", redo: String(id), clip: clip || ""})});
+    refresh();
+  } catch (e) { $("#msg").textContent = `line ${id}: ${e.message}`; $("#msg").scrollIntoView(); }
+}
+loadLangs(); refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

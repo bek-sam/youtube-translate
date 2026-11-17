@@ -33,14 +33,17 @@ DEFAULTS = {
     "PAUSE_MIN": "0.3",                    # pauses this long (s) or longer are matched in the dub
     "SEPARATOR": "roformer",               # roformer (audio-separator) or demucs
     "ROFORMER_MODEL": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+    "ROFORMER_OVERLAP": "2",               # chunk overlap: 2 = about twice as fast as the model's default
     "SPEAKERS": "auto",                    # auto = detect speakers (needs HF_TOKEN), 1 = one speaker
     "CONTENT": "general",                  # prompt rules: general, or vaaz (sermons with Arabic quotations)
     "QC_MAX_CER": "0.25",                  # back-transcription error above this flags a line
     "FIT_ROUNDS": "2",                     # closed-loop rewrites of lines whose voice does not fit
     "OMNIVOICE_STEPS": "32",
-    "SEEDVC_AFTER_OMNIVOICE": "on",        # also run Seed-VC on OmniVoice takes (closer to a fine-tuned voice)
+    "SEEDVC_AFTER_OMNIVOICE": "on",        # on = Seed-VC on OmniVoice takes only with a fine-tuned model; always; off
+    "DEFAULT_PROFILE": "",                 # voice profile of a one-speaker video (default: auto; "default" for vaaz)
     "ELEVENLABS_BASE_VOICE_ID": "",        # ElevenLabs voice for speakers without a profile (default: VOICE_ID)
-    "MMS_MODEL": "facebook/mms-1b-all",    # speech recognition for languages Whisper lacks (Kyrgyz...)
+    "MMS_MODEL": "facebook/mms-1b-all",
+    "ONTEXT": "off",                       # on = also translate text shown on screen (experimental, macOS)    # speech recognition for languages Whisper lacks (Kyrgyz...)
 }
 CTX = {"pause_min": 0.5}   # set per language folder by ldir()
 
@@ -143,7 +146,7 @@ def profile(name):
         return dict(base, seedvc_checkpoint="", seedvc_config="",
                     elevenlabs_voice_id=cfg("ELEVENLABS_BASE_VOICE_ID") or base["elevenlabs_voice_id"])
     p = os.path.join(ROOT, "voices", name, "profile.json")
-    d = load_json(p) if os.path.exists(p) else {}
+    d = {k: v for k, v in (load_json(p) if os.path.exists(p) else {}).items() if v not in ("", None)}
     for k in ("seedvc_checkpoint", "seedvc_config"):
         if d.get(k) and not os.path.isabs(d[k]):
             d[k] = os.path.join(ROOT, d[k])

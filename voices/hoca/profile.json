@@ -1,0 +1,2 @@
+{"elevenlabs_voice_id": "", "seedvc_checkpoint": "models/hoca/ft_model.pth",
+ "seedvc_config": "models/hoca/config_dit_mel_seed_uvit_whisper_small_wavenet.yml"}

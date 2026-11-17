@@ -56,8 +56,9 @@ def spk_of(s):
 
 def seedvc(src, out, la, ref, prof):
     """Voice conversion towards ref (and length factor la). Without Seed-VC: only the length factor."""
-    off = (prof.get("seedvc") or cfg("SEEDVC")).lower() == "off" or \
-        (ENG == "omnivoice" and cfg("SEEDVC_AFTER_OMNIVOICE").lower() == "off")
+    after = cfg("SEEDVC_AFTER_OMNIVOICE").lower()   # on = only with a fine-tuned model, always, off
+    off = (prof.get("seedvc") or cfg("SEEDVC")).lower() == "off" or (ENG == "omnivoice" and (
+        after == "off" or (after == "on" and not prof.get("seedvc_checkpoint"))))
     if off:
         ffmpeg("-i", src, "-filter:a", f"atempo={1 / la:.4f}", "-ar", "44100", "-ac", "1", out)
         return True

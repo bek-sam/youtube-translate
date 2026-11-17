@@ -109,7 +109,7 @@ if use_ro and not os.path.exists(f"{ro}/background.wav"):
                PYTORCH_ENABLE_MPS_FALLBACK="1")
     with open(f"{I}/separate.log", "w") as log:
         r = subprocess.run([sep_py, os.path.join(ROOT, "tools", "separate_worker.py"), f"{I}/audio.wav", ro,
-                            cfg("ROFORMER_MODEL"), os.path.join(ROOT, "models", "separator")],
+                            cfg("ROFORMER_MODEL"), os.path.join(ROOT, "models", "separator"), cfg("ROFORMER_OVERLAP")],
                            stdout=log, stderr=log, env=env)
     if r.returncode == 0 and os.path.exists(f"{ro}/background.wav"):
         rescale(ro)

@@ -96,7 +96,8 @@ def refs(I):
                 t1, txt = t0 + 9.0, ""
             sf.write(short, x[int(t0 * sr):int(t1 * sr)], sr)
             prev = dict(prev, ref_text=txt)
-        out[lab] = {"profile": prev.get("profile", "default" if len(labs) == 1 else "auto"),
+        first = cfg("DEFAULT_PROFILE") or ("default" if cfg("CONTENT") == "vaaz" else "auto")
+        out[lab] = {"profile": prev.get("profile", first if len(labs) == 1 else "auto"),
                     "ref": ref, "ref_short": short, "ref_text": prev.get("ref_text", ""),
                     "seconds": round(secs, 1), "lines": len(mine)}
     save_json(out, f"{I}/speakers.json")

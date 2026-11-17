@@ -111,14 +111,26 @@ def _rates():
         return {}
 
 
-def rate(code, eng=None):
-    """Units per second the voice speaks: config SYLL_RATE (for TGT_LANG) > measured > starting value."""
-    from common import cfg
+def rate_source(code, eng=None):
+    """'config' (SYLL_RATE in config.env, for its TGT_LANG with ElevenLabs), 'measured' or 'default'."""
+    from common import _read_env
     eng = eng or engine(code)
-    if cfg("SYLL_RATE") and code == cfg("TGT_LANG") and eng == "elevenlabs":
-        return float(cfg("SYLL_RATE"))
-    r = _rates().get(f"{code}:{eng}")
-    return float(r["rate"]) if r else info(code)["rate"]
+    c = _read_env(os.path.join(ROOT, "config.env"))
+    if c.get("SYLL_RATE") and code == c.get("TGT_LANG") and eng == "elevenlabs":
+        return "config"
+    return "measured" if f"{code}:{eng}" in _rates() else "default"
+
+
+def rate(code, eng=None):
+    """Units per second the voice speaks: config SYLL_RATE > measured > starting value."""
+    from common import _read_env
+    eng = eng or engine(code)
+    src = rate_source(code, eng)
+    if src == "config":
+        return float(_read_env(os.path.join(ROOT, "config.env"))["SYLL_RATE"])
+    if src == "measured":
+        return float(_rates()[f"{code}:{eng}"]["rate"])
+    return info(code)["rate"]
 
 
 def learn_rate(code, eng, n_units, seconds):
