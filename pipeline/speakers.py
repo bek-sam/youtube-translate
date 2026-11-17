@@ -22,7 +22,8 @@ def diarize(I):
         return
     py = os.path.join(ROOT, "envs", "diar", "bin", "python")
     mode = cfg("SPEAKERS")
-    if mode == "1" or not os.path.exists(py) or not os.environ.get("HF_TOKEN"):
+    tok = cfg("HF_TOKEN")   # environment or config.env
+    if mode == "1" or not os.path.exists(py) or not tok:
         why = "SPEAKERS=1" if mode == "1" else ("no envs/diar" if not os.path.exists(py) else "no HF_TOKEN")
         print(f"one speaker ({why})")
         return
@@ -30,7 +31,7 @@ def diarize(I):
     ffmpeg("-i", stems(I)[0], "-ac", "1", "-ar", "16000", w16)
     print("finding the speakers (pyannote)...", flush=True)
     r = subprocess.run([py, os.path.join(ROOT, "tools", "diar_worker.py"), w16, out, mode],
-                       env=dict(os.environ, PYTORCH_ENABLE_MPS_FALLBACK="1"), capture_output=True, text=True)
+                       env=dict(os.environ, HF_TOKEN=tok, PYTORCH_ENABLE_MPS_FALLBACK="1"), capture_output=True, text=True)
     os.remove(w16)
     print((r.stdout or "").strip()[-300:])
     if r.returncode:

@@ -34,6 +34,7 @@ DEFAULTS = {
     "SEPARATOR": "roformer",               # roformer (audio-separator) or demucs
     "ROFORMER_MODEL": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
     "ROFORMER_OVERLAP": "2",               # chunk overlap: 2 = about twice as fast as the model's default
+    "HF_TOKEN": "",                        # Hugging Face read token for pyannote (speakers); keep it in config.env
     "SPEAKERS": "auto",                    # auto = detect speakers (needs HF_TOKEN), 1 = one speaker
     "CONTENT": "general",                  # prompt rules: general, or vaaz (sermons with Arabic quotations)
     "QC_MAX_CER": "0.25",                  # back-transcription error above this flags a line
