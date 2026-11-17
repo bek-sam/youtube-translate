@@ -70,6 +70,8 @@ _L = {
 WHISPER = set("en zh de es ru ko fr ja pt tr pl ca nl ar sv it id hi fi vi he uk el ms cs ro da hu ta no th ur hr bg lt "
               "la mi ml cy sk te fa lv bn sr az sl kn et mk br eu is hy ne mn bs kk sq sw gl mr pa si km sn yo so af oc "
               "ka be tg sd gu am yi lo uz fo ht ps tk nn mt sa lb my bo tl mg as tt haw ln ha ba jw su yue".split())
+# Whisper "knows" these but writes them in a neighbour's spelling (Turkmen as Turkish...): check with MMS
+WHISPER -= {"tk", "tt", "ba", "haw", "ln", "sn", "yo"}
 DEFAULT_RATE = {"latn": 6.0, "cyrl": 6.0, "grek": 6.0, "armn": 6.0, "geor": 6.0, "letters": 11.0}
 CJK_RATE = {"zh": 5.0, "yue": 5.0, "ja": 7.5, "ko": 6.5}
 RATES_P = os.path.join(ROOT, "models", "rates.json")

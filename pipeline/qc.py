@@ -60,11 +60,23 @@ class ASR:
             m = cfg("MMS_MODEL")
             self.proc = AutoProcessor.from_pretrained(m)
             self.model = Wav2Vec2ForCTC.from_pretrained(m)
-            iso3 = info(lang)["iso3"]
+            iso3 = self.mms_code(info(lang))
             self.proc.tokenizer.set_target_lang(iso3)
             self.model.load_adapter(iso3)
             self.model.to(self.dev)
         print(f"speech recognition for {name(lang)}: {self.kind} on {self.dev}", flush=True)
+
+    def mms_code(self, li):
+        """MMS adapter name: the ISO 639-3 code, or code-script_<script> (tuk-script_latin, uzb-script_cyrillic)."""
+        keys = list(self.proc.tokenizer.vocab.keys())
+        if li["iso3"] in keys:
+            return li["iso3"]
+        want = {"latn": "latin", "cyrl": "cyrillic", "letters": "arabic"}.get(li["script"], "")
+        opts = [k for k in keys if k.startswith(li["iso3"] + "-")]
+        best = [k for k in opts if k.endswith("script_" + want)] or opts
+        if not best:
+            raise SystemExit(f"Meta MMS has no {li['name']} ({li['iso3']}): set QC_MAX_CER=1 to skip this check")
+        return best[0]
 
     def __call__(self, x16):
         import torch
@@ -108,7 +120,13 @@ def check_all(ids=None):
         g0, g1 = groups(s)
         his = sum(b - a for a, b in zip(g0, g1))
         ratio = spoken(x) / max(0.3, his)
-        c = cer(tr[k], heard)
+        ref = tr[k]
+        if cfg("CONTENT") == "vaaz":   # Arabic quotations in «» are not in the target language: not checked
+            ref = re.sub(r"«[^»]*»", " ", ref)
+            heard_cmp = re.sub(r"«[^»]*»", " ", heard)
+        else:
+            heard_cmp = heard
+        c = cer(ref, heard_cmp)
         flags = []
         if c > MAX_CER:
             flags.append(f"words may be garbled (CER {c:.2f})")

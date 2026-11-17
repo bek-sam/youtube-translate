@@ -29,7 +29,8 @@ for n, l in enumerate(done):
     meta += [f"-metadata:s:a:{n + 1}", f"language={info(l)['iso3']}", f"-metadata:s:a:{n + 1}", f"title={name(l)}",
              f"-metadata:s:s:{n}", f"language={info(l)['iso3']}", f"-metadata:s:s:{n}", f"title={name(l)}"]
 out = f"{I}/{vid}_all_languages.mkv"
-ffmpeg(*args, *maps, "-c:v", "copy", "-c:a", "copy", "-c:s", "srt", *meta, "-shortest", out)
+disp = ["-disposition:a", "0", "-disposition:a:0", "default", "-disposition:s", "0"]   # original audio plays first
+ffmpeg(*args, *maps, "-c:v", "copy", "-c:a", "copy", "-c:s", "srt", *meta, *disp, "-shortest", out)
 
 L = [f"# Upload checklist: {vid}", "",
      f"All languages in one file (switch audio in VLC): `{out}`", "",
