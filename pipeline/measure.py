@@ -1,5 +1,5 @@
-"""Step 4: measure when the speaker talks and pauses inside each line (from the separated voice), and cut
-ref.wav: the clearest stretch of his speech, used by Seed-VC as the voice reference.
+"""Step 4: measure when the speaker talks and pauses inside each line (from the separated voice).
+The voice reference clips are cut afterwards by speakers.py refs.
 usage: measure.py <video_dir>"""
 import os
 import sys
@@ -7,11 +7,11 @@ import sys
 import numpy as np
 import soundfile as sf
 
-from common import cfg, load_json, save_json, syllables
+from common import cfg, load_json, save_json, stems, syllables
 
 I = os.path.abspath(sys.argv[1])
 segs = load_json(f"{I}/segments.json")
-x, sr = sf.read(f"{I}/stems/htdemucs/audio/vocals.wav", always_2d=True)
+x, sr = sf.read(stems(I)[0], always_2d=True)
 x = x.mean(1)
 hop = int(sr * 0.01)
 lang = cfg("SRC_LANG")
@@ -57,28 +57,3 @@ for s in segs:
                    "pace_syll_s": round(syl / speak, 2) if speak else None}
     print("%4d %5.1f %8.1f %6d %4d %4.1f" % (s["id"], s["end"] - s["start"], speak, len(pauses), syl, syl / speak))
 save_json(segs, f"{I}/segments.json")
-
-# reference clip: the window (inside normal, non-quotation lines) with the most speech and the most even loudness
-if not os.path.exists(f"{I}/ref.wav"):
-    W = float(cfg("REF_SECONDS"))
-    best, best_score = None, -1
-    for s in segs:
-        if s.get("keep_original"):
-            continue
-        for t0 in np.arange(s["start"], s["end"] - 4, 1.0):
-            t1 = t0 + W
-            if any(z.get("keep_original") and z["start"] < t1 and z["end"] > t0 for z in segs):
-                continue
-            y = x[int(t0 * sr):int(t1 * sr)]
-            if len(y) < W * sr * 0.95:
-                continue
-            e = np.array([np.sqrt(np.mean(y[i:i + hop * 5] ** 2) + 1e-12) for i in range(0, len(y) - hop * 5, hop * 5)])
-            db = 20 * np.log10(e / (e.max() + 1e-12))
-            voiced = db > -30
-            score = voiced.mean() - 0.01 * np.std(db[voiced]) if voiced.any() else 0
-            if score > best_score:
-                best, best_score = t0, score
-    if best is None:
-        best = segs[0]["start"]
-    sf.write(f"{I}/ref.wav", x[int(best * sr):int((best + W) * sr)], sr)
-    print(f"ref.wav: {best:.1f}-{best + W:.1f} s")

@@ -27,15 +27,22 @@ DEFAULTS = {
     "SEEDVC_CFG": "0.7",
     "REF_SECONDS": "24",                   # length of the speaker reference clip cut from each video
     "CLAUDE_MODEL": "claude-opus-5-5",
-    "WHISPER_MODEL": "openai/whisper-small",
+    "WHISPER_MODEL": "openai/whisper-large-v3-turbo",
+    "TGT_LANGS": "",                       # several targets, comma separated (default: TGT_LANG)
+    "ENGINE": "auto",                      # auto = ElevenLabs where it has the language, else OmniVoice
+    "PAUSE_MIN": "0.3",                    # pauses this long (s) or longer are matched in the dub
+    "SEPARATOR": "roformer",               # roformer (audio-separator) or demucs
+    "ROFORMER_MODEL": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+    "SPEAKERS": "auto",                    # auto = detect speakers (needs HF_TOKEN), 1 = one speaker
+    "CONTENT": "general",                  # prompt rules: general, or vaaz (sermons with Arabic quotations)
+    "QC_MAX_CER": "0.25",                  # back-transcription error above this flags a line
+    "FIT_ROUNDS": "2",                     # closed-loop rewrites of lines whose voice does not fit
+    "OMNIVOICE_STEPS": "32",
+    "SEEDVC_AFTER_OMNIVOICE": "on",        # also run Seed-VC on OmniVoice takes (closer to a fine-tuned voice)
+    "ELEVENLABS_BASE_VOICE_ID": "",        # ElevenLabs voice for speakers without a profile (default: VOICE_ID)
+    "MMS_MODEL": "facebook/mms-1b-all",    # speech recognition for languages Whisper lacks (Kyrgyz...)
 }
-VOWELS = {
-    "tr": set("aeıioöuüâîûAEIİOÖUÜÂÎÛ"),
-    "ky": set("аеёиоөуүыэюяАЕЁИОӨУҮЫЭЮЯ"),
-    "ru": set("аеёиоуыэюяАЕЁИОУЫЭЮЯ"),
-    "en": set("aeiouyAEIOUY"),
-}
-WHISPER_LANG = {"tr": "turkish", "en": "english", "ru": "russian", "ar": "arabic", "ky": "kyrgyz"}
+CTX = {"pause_min": 0.5}   # set per language folder by ldir()
 
 
 def _read_env(path):
@@ -67,13 +74,80 @@ def path_cfg(key):
     return p if not p or os.path.isabs(p) else os.path.join(ROOT, p)
 
 
-def vowels(lang):
-    return VOWELS.get(lang, VOWELS["en"])
-
-
 def syllables(text, lang):
-    v = vowels(lang)
-    return sum(c in v for c in text)
+    """Speech units (syllables, or letters for scripts without written vowels): see langs.py."""
+    from langs import units
+    return units(text, lang)
+
+
+def tgt_langs():
+    return [x.strip() for x in (cfg("TGT_LANGS") or cfg("TGT_LANG")).split(",") if x.strip()]
+
+
+LEGACY = ["translation.json", "translation_notes.json", "REVIEW.md", "la_min.json", "dub"]
+
+
+def ldir(I, lang=None):
+    """Folder of one target language: <video>/lang/<code>/. Files of the older one-language layout are moved
+    (never deleted) into lang/<TGT_LANG of config.env>/ the first time. Sets the pause threshold this
+    language's translation was made with (0.5 s for older translations)."""
+    lang = lang or cfg("TGT_LANG")
+    L = os.path.join(I, "lang", lang)
+    if os.path.exists(f"{I}/translation.json") and not os.path.isdir(os.path.join(I, "lang")):
+        old = _read_env(os.path.join(ROOT, "config.env")).get("TGT_LANG") or DEFAULTS["TGT_LANG"]
+        OL = os.path.join(I, "lang", old)
+        os.makedirs(OL, exist_ok=True)
+        for f in LEGACY:
+            if os.path.exists(f"{I}/{f}"):
+                shutil.move(f"{I}/{f}", f"{OL}/{f}")
+        segs = load_json(f"{I}/segments.json") if os.path.exists(f"{I}/segments.json") else []
+        subs = {str(s["id"]): s["subtitle"] for s in segs if s.get("subtitle")}
+        if subs:
+            save_json(subs, f"{OL}/subtitles.json")
+        save_json({"pause_min": 0.5, "migrated": True}, f"{OL}/settings.json")
+        print(f"moved the {old} files into {OL}", flush=True)
+    os.makedirs(L, exist_ok=True)
+    sp = f"{L}/settings.json"
+    if not os.path.exists(sp):
+        save_json({"pause_min": float(cfg("PAUSE_MIN"))}, sp)
+    CTX["pause_min"] = float(load_json(sp).get("pause_min", 0.5))
+    return L
+
+
+def stems(I):
+    """(voice, background) wav paths, whichever separator made them."""
+    r = f"{I}/stems/roformer"
+    if os.path.exists(f"{r}/vocals.wav") and os.path.exists(f"{r}/background.wav"):
+        return f"{r}/vocals.wav", f"{r}/background.wav"
+    d = f"{I}/stems/htdemucs/audio"
+    return f"{d}/vocals.wav", f"{d}/no_vocals.wav"
+
+
+def speakers(I):
+    """speakers.json: {label: {"profile": name, "ref": wav, "ref_text": ...}}; one 'S1' speaker if absent."""
+    p = f"{I}/speakers.json"
+    if os.path.exists(p):
+        return load_json(p)
+    return {"S1": {"profile": "default", "ref": f"{I}/ref.wav", "ref_short": f"{I}/ref_short.wav",
+                   "ref_text": ""}}
+
+
+def profile(name):
+    """A voice profile: voices/<name>/profile.json, or 'default' from config.env. Keys: elevenlabs_voice_id,
+    seedvc_checkpoint, seedvc_config (empty = Seed-VC base model), seedvc (on/off)."""
+    base = {"elevenlabs_voice_id": cfg("ELEVENLABS_VOICE_ID"), "seedvc": cfg("SEEDVC"),
+            "seedvc_checkpoint": path_cfg("SEEDVC_CHECKPOINT"), "seedvc_config": path_cfg("SEEDVC_CONFIG")}
+    if name in ("default", "", None):
+        return base
+    if name == "auto":   # someone without a profile: base Seed-VC to their own clip
+        return dict(base, seedvc_checkpoint="", seedvc_config="",
+                    elevenlabs_voice_id=cfg("ELEVENLABS_BASE_VOICE_ID") or base["elevenlabs_voice_id"])
+    p = os.path.join(ROOT, "voices", name, "profile.json")
+    d = load_json(p) if os.path.exists(p) else {}
+    for k in ("seedvc_checkpoint", "seedvc_config"):
+        if d.get(k) and not os.path.isabs(d[k]):
+            d[k] = os.path.join(ROOT, d[k])
+    return dict(base, **d)
 
 
 def video_dir(arg):
@@ -86,7 +160,10 @@ def video_dir(arg):
 def video_id(arg):
     import re
     m = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", arg)
-    return m.group(1) if m else os.path.basename(arg.rstrip("/"))
+    vid = m.group(1) if m else os.path.basename(arg.rstrip("/"))
+    if os.environ.get("CLIP") and "@" not in vid:
+        vid += "@" + os.environ["CLIP"]
+    return vid
 
 
 def ffmpeg_bin():
@@ -115,10 +192,12 @@ def save_json(obj, p):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
-def groups(seg):
-    """His phrase starts, ends (absolute seconds), split at pauses >= 0.5 s."""
+def groups(seg, pause_min=None):
+    """The speaker's phrase starts, ends (absolute seconds), split at pauses >= pause_min (default: the
+    threshold of the current language folder, see ldir)."""
     t = seg["timing"]
-    cuts = [p for p in t["pauses"] if p[1] >= 0.5]
+    pm = CTX["pause_min"] if pause_min is None else pause_min
+    cuts = [p for p in t["pauses"] if p[1] >= pm]
     starts = [t["speech_start"]] + [seg["start"] + p[0] + p[1] for p in cuts]
     ends = [seg["start"] + p[0] for p in cuts] + [t["speech_end"]]
     return starts, ends

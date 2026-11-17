@@ -1,6 +1,7 @@
 """Step 7: cut each converted line at its pause points and put each piece where his matching phrase starts;
-lines kept in the original language stay in his own voice; mix with the background; write subtitles,
-two mp4s and timing.md. usage: assemble.py <video_dir>"""
+lines kept in the original language stay in the speaker's own voice; mix with the background, exactly as long
+as the video and as loud as the original; write subtitles, two mp4s, the audio track for YouTube's
+multi-language audio (<lang>_track.m4a / .wav) and timing.md. usage: assemble.py <video_dir> (lang: TGT_LANG)"""
 import os
 import re
 import sys
@@ -8,14 +9,16 @@ import sys
 import numpy as np
 import soundfile as sf
 
-from common import SR, cfg, ffmpeg, groups, load_json
+from common import SR, cfg, ffmpeg, groups, ldir, load_json, save_json, stems
 
 I = os.path.abspath(sys.argv[1])
-O = f"{I}/dub"
-segs = load_json(f"{I}/segments.json")
-tr = load_json(f"{I}/translation.json")
-name = os.path.basename(I.rstrip("/"))
 lang = cfg("TGT_LANG")
+LD = ldir(I, lang)
+O = f"{LD}/dub"
+segs = load_json(f"{I}/segments.json")
+tr = load_json(f"{LD}/translation.json")
+subs = load_json(f"{LD}/subtitles.json") if os.path.exists(f"{LD}/subtitles.json") else {}
+name = os.path.basename(I.rstrip("/"))
 
 
 def load(p):
@@ -46,8 +49,9 @@ def trim(x, db=-38):
 missing = [k for k in tr if not os.path.exists(f"{O}/conv/{k}.meta.json")]
 if missing:
     sys.exit(f"lines without voice yet: {missing} (run the --go step)")
-vocals = load(f"{I}/stems/htdemucs/audio/vocals.wav")
-bg = load(f"{I}/stems/htdemucs/audio/no_vocals.wav")
+vp, bp = stems(I)
+vocals = load(vp)
+bg = load(bp)
 track = np.zeros(len(bg) + SR * 5)
 cursor, table = 0.0, []
 for idx, s in enumerate(segs):
@@ -56,7 +60,7 @@ for idx, s in enumerate(segs):
     if k not in tr:  # kept in the original language: his own voice
         track[a:b] += vocals[a:b]
         cursor = s["end"]
-        table.append((k, "his voice (original)", "", ""))
+        table.append((k, "original voice", "", ""))
         continue
     meta = load_json(f"{O}/conv/{k}.meta.json")
     x = load(f"{O}/conv/{k}.wav")
@@ -92,14 +96,32 @@ for idx, s in enumerate(segs):
         devs.append((round(t0 - gs, 2), round(t0 + len(pc) / SR - ge, 2)))
     table.append((k, f"x{la:.2f}", " ".join(f"{d0:+.1f}" for d0, _ in devs), f"{devs[-1][1]:+.1f}"))
 
-L = max(len(bg), int(np.nonzero(track)[0][-1]) + 1)
+# exactly the video's length: a voice still speaking at the very end fades out over its last 0.3 s
+L = len(load(f"{I}/audio.wav"))
+over = max(0, int(np.nonzero(track)[0][-1]) + 1 - L) / SR if np.any(track) else 0
 track = track[:L]
+if over:
+    f = min(int(0.3 * SR), L)
+    track[-f:] *= np.linspace(1, 0, f)
+    print(f"the dub ran {over:.1f} s past the end of the video: faded out", flush=True)
 bgx = np.zeros(L)
-bgx[:len(bg)] = bg
+bgx[:min(L, len(bg))] = bg[:L]
 mix = track + bgx
+
+
+def active_rms(x):
+    a = np.abs(x) > 0.01
+    return rms(x[a]) if a.any() else rms(x)
+
+
+orig = load(f"{I}/audio.wav")
+mix *= active_rms(orig) / active_rms(mix)      # as loud as the original
 mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write(f"{O}/voice_only.wav", track / max(1.0, np.abs(track).max() / 0.97), SR)
 sf.write(f"{O}/mix.wav", mix, SR)
+# the track to upload in YouTube Studio -> Languages -> Dub (same length as the video)
+sf.write(f"{O}/{lang}_track.wav", mix, SR, subtype="PCM_24")
+ffmpeg("-i", f"{O}/mix.wav", "-c:a", "aac", "-b:a", "256k", f"{O}/{lang}_track.m4a")
 
 
 def ts(t):
@@ -108,6 +130,8 @@ def ts(t):
 
 
 def subtitle(s):
+    if subs.get(str(s["id"])):
+        return subs[str(s["id"])]
     if s.get("subtitle"):
         return s["subtitle"]
     m = re.search(r"«(.+?)»", s.get("note", ""))   # older videos kept it in the note
@@ -120,7 +144,8 @@ with open(srt, "w", encoding="utf-8") as f:
         k = str(s["id"])
         txt = re.sub(r"\s*\|\s*", " ", tr[k]) if k in tr else subtitle(s)
         f.write(f"{n}\n{ts(s['start'])} --> {ts(s['end'])}\n{txt}\n\n")
-iso3 = {"ky": "kir", "tr": "tur", "en": "eng", "ru": "rus"}.get(lang, lang)
+from langs import info  # noqa: E402
+iso3 = info(lang)["iso3"]
 src = f"{I}/src.mp4"
 print("writing the mp4s...", flush=True)
 ffmpeg("-i", src, "-i", f"{O}/mix.wav", "-i", srt, "-map", "0:v", "-map", "1:a", "-map", "2", "-c:v", "copy",
@@ -131,11 +156,16 @@ ffmpeg("-i", src, "-i", f"{O}/mix.wav", "-vf", f"subtitles='{srt_esc}':force_sty
        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-c:a", "aac",
        "-b:a", "192k", "-shortest", f"{O}/{name}_{lang}_subs_burned.mp4")
 with open(f"{O}/timing.md", "w", encoding="utf-8") as f:
-    f.write("| line | length factor | each phrase starts vs his (s) | ends vs his (s) |\n|---|---|---|---|\n")
+    f.write("| line | length factor | each phrase starts vs the original (s) | ends vs the original (s) |\n|---|---|---|---|\n")
     for r in table:
         f.write("| %s | %s | %s | %s |\n" % r)
 st = [float(v) for r in table if r[2] for v in r[2].split()]
 en = [float(r[3]) for r in table if r[3]]
-print(f"{len(st)} phrases: {sum(abs(v) <= 0.3 for v in st)} start within 0.3 s of his (latest {max(st, default=0):+.1f} s); "
-      f"{sum(abs(v) <= 0.5 for v in en)} of {len(en)} lines end within 0.5 s (latest {max(en, default=0):+.1f} s)")
+summary = {"phrases": len(st), "start_within_0.3": sum(abs(v) <= 0.3 for v in st),
+           "latest_start": max(st, default=0), "lines": len(en), "end_within_0.5": sum(abs(v) <= 0.5 for v in en),
+           "latest_end": max(en, default=0), "overrun_s": round(over, 2), "length_s": round(L / SR, 2)}
+save_json(summary, f"{O}/timing.json")
+print(f"{len(st)} phrases: {summary['start_within_0.3']} start within 0.3 s of the original "
+      f"(latest {summary['latest_start']:+.1f} s); {summary['end_within_0.5']} of {len(en)} lines end within 0.5 s "
+      f"(latest {summary['latest_end']:+.1f} s)")
 print("done:", f"{O}/{name}_{lang}_subs_burned.mp4")

@@ -54,10 +54,10 @@ def credits():
     return s.get("character_limit", 0) - s.get("character_count", 0)
 
 
-def tts(out, text):
-    d = {"text": text, "model_id": cfg("ELEVENLABS_MODEL"), "language_code": cfg("TGT_LANG"),
+def tts(out, text, voice_id=None, lang=None):
+    d = {"text": text, "model_id": cfg("ELEVENLABS_MODEL"), "language_code": lang or cfg("TGT_LANG"),
          "voice_settings": json.loads(cfg("ELEVENLABS_SETTINGS"))}
-    vid = cfg("ELEVENLABS_VOICE_ID")
+    vid = voice_id or cfg("ELEVENLABS_VOICE_ID")
     if not vid:
         sys.exit("Set ELEVENLABS_VOICE_ID in config.env")
     r = json.loads(req("POST", f"/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",

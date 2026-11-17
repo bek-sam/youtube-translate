@@ -7,7 +7,7 @@ import os
 import re
 import sys
 
-from common import cfg, ffmpeg, save_json, WHISPER_LANG
+from common import cfg, ffmpeg, save_json, stems
 
 I = os.path.abspath(sys.argv[1])
 TS = r"(\d+):(\d\d):(\d\d)\.(\d\d\d)"
@@ -52,15 +52,17 @@ human = [p for p in vtts if p not in timed]
 words = vtt_words(timed[0]) if timed else []
 
 if not words:
-    print("no timed captions: transcribing with Whisper (slow on CPU)...", flush=True)
+    print("no timed captions: transcribing with Whisper...", flush=True)
     import numpy as np
     import soundfile as sf
+    import torch
     from transformers import pipeline
     wav16 = f"{I}/vocals16k.wav"
-    ffmpeg("-i", f"{I}/stems/htdemucs/audio/vocals.wav", "-ac", "1", "-ar", "16000", wav16)
+    ffmpeg("-i", stems(I)[0], "-ac", "1", "-ar", "16000", wav16)
     x, _ = sf.read(wav16)
-    asr = pipeline("automatic-speech-recognition", model=cfg("WHISPER_MODEL"), device="cpu")
-    lang = WHISPER_LANG.get(cfg("SRC_LANG"), cfg("SRC_LANG"))
+    asr = pipeline("automatic-speech-recognition", model=cfg("WHISPER_MODEL"),
+                   device="mps" if torch.backends.mps.is_available() else "cpu")
+    lang = cfg("SRC_LANG")
     step = 30 * 16000
     for a in range(0, len(x), step):
         r = asr(x[a:a + step].astype(np.float32), return_timestamps="word",
