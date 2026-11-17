@@ -53,7 +53,7 @@ vp, bp = stems(I)
 vocals = load(vp)
 bg = load(bp)
 track = np.zeros(len(bg) + SR * 5)
-cursor, table = 0.0, []
+cursor, table, place = 0.0, [], {}
 for idx, s in enumerate(segs):
     k = str(s["id"])
     a, b = int(s["start"] * SR), int(s["end"] * SR)
@@ -83,6 +83,7 @@ for idx, s in enumerate(segs):
     nxt = segs[idx + 1] if idx + 1 < len(segs) else None
     limit = nxt["start"] - 0.05 if nxt is not None and str(nxt["id"]) not in tr else None  # never run into his original
     devs = []
+    place[k] = {"orig": [[round(a_, 3), round(b_, 3)] for a_, b_ in zip(starts, ends)], "dub": []}
     for pi, (pc, gs, ge) in enumerate(zip(pieces, starts, ends)):
         t0 = max(gs, cursor)
         p = int(t0 * SR)
@@ -92,6 +93,7 @@ for idx, s in enumerate(segs):
             pc = pc[:keep].copy()
             pc[-f:] *= np.linspace(1, 0, f)
         track[p:p + len(pc)] += pc
+        place[k]["dub"].append([round(t0, 3), round(t0 + len(pc) / SR, 3)])
         cursor = t0 + len(pc) / SR + 0.12
         devs.append((round(t0 - gs, 2), round(t0 + len(pc) / SR - ge, 2)))
     table.append((k, f"x{la:.2f}", " ".join(f"{d0:+.1f}" for d0, _ in devs), f"{devs[-1][1]:+.1f}"))
@@ -165,6 +167,7 @@ summary = {"phrases": len(st), "start_within_0.3": sum(abs(v) <= 0.3 for v in st
            "latest_start": max(st, default=0), "lines": len(en), "end_within_0.5": sum(abs(v) <= 0.5 for v in en),
            "latest_end": max(en, default=0), "overrun_s": round(over, 2), "length_s": round(L / SR, 2)}
 save_json(summary, f"{O}/timing.json")
+save_json(place, f"{O}/placements.json")   # where each phrase is in the original and in the dub (match.py)
 print(f"{len(st)} phrases: {summary['start_within_0.3']} start within 0.3 s of the original "
       f"(latest {summary['latest_start']:+.1f} s); {summary['end_within_0.5']} of {len(en)} lines end within 0.5 s "
       f"(latest {summary['latest_end']:+.1f} s)")

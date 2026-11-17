@@ -89,6 +89,7 @@ voice() {
     step "$(lname $L): assemble"
     $PY $P/assemble.py $DIR
     $PY $P/qc.py $DIR --report
+    if [ "$(cfg MATCH)" != off ]; then step "$(lname $L): match report (voice, emotion, prosody, timing, meaning)"; $PY $P/match.py $DIR || echo "(match report failed: skipped)"; fi
     if [ "$(cfg ONTEXT)" = on ]; then step "$(lname $L): on-screen text (experimental)"; $PY $P/ontext.py $DIR || echo "(on-screen text failed: skipped)"; fi
     [ $MODE = auto ] && $PY -c "import sys; sys.path.insert(0, '$P'); from review import write_review; write_review('$DIR', only_flagged=True)"
   done
@@ -114,6 +115,7 @@ case $MODE in
       $PY $P/qc.py $DIR --only $REDO
       $PY $P/assemble.py $DIR
       $PY $P/qc.py $DIR --report
+    if [ "$(cfg MATCH)" != off ]; then step "$(lname $L): match report (voice, emotion, prosody, timing, meaning)"; $PY $P/match.py $DIR || echo "(match report failed: skipped)"; fi
     done
     ;;
 esac

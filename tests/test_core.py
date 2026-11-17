@@ -85,3 +85,20 @@ def test_cer_mixed_alphabets(tmp_path, monkeypatch):
     assert qc.cer("кош келиңиз", "кош келиңиз") == 0
     assert qc.cer("он жыл өттү", "on жыl өтtү") < 0.15      # same words, alphabets mixed
     assert qc.cer("Мына", "Келди") > 0.5
+
+
+def test_match_overlap_and_flags(tmp_path, monkeypatch):
+    import importlib, sys as _s
+    monkeypatch.setattr(_s, "argv", ["match.py", str(tmp_path)])
+    m = importlib.import_module("match")
+    assert m.overlap([[0, 2]], [[0, 2]]) == 1
+    assert abs(m.overlap([[0, 2]], [[1, 3]]) - 1 / 3) < 1e-6
+    good = {"src": "Hello.", "start_off": 0.1, "end_off": 0.2, "overlap": 0.9, "spk_ecapa_own": 0.6,
+            "spk_ecapa_other": 0.3, "spk_ecapa_orig_own": 0.7, "autopcp": 2.8, "judge_meaning": 5, "judge_tone": 5}
+    assert m.flags_for(good) == []
+    bad = dict(good, start_off=0.9, spk_ecapa_other=0.7, autopcp=1.5, src="Really?", end_slope_orig=9,
+               end_slope_dub=-9, emo_orig="happy", emo_orig_p=0.9, emo_dub="sad", emo_dub_p=0.8,
+               arousal_orig=0.7, arousal_dub=0.4, valence_orig=0.7, valence_dub=0.3)
+    f = " | ".join(m.flags_for(bad))
+    for w in ("starts", "another speaker", "AutoPCP", "question", "emotion changes"):
+        assert w in f

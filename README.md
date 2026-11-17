@@ -101,6 +101,28 @@ this step is by hand. Instagram has no way to add your own dubs to a Reel: post 
 The three talks in [`examples/`](examples/) come with reviewed lines and Kyrgyz translations: run
 `./dub_video.sh` with their links to go straight to the voice part.
 
+## Match report: does the dub match the original?
+
+After each language is assembled, `pipeline/match.py` compares every dubbed line with the line it replaces and
+writes `work/<id>/lang/<code>/match.md` (and `match.json`; the web app links both). It only reports, it never
+re-reads a line, and it runs on your computer (`envs/eval`, ~5 GB of models on first use, then ~1-2 minutes per
+video). No voice credits; one Claude call for the meaning judge.
+
+| what | how | trust (from our tests) |
+|---|---|---|
+| timing | where each phrase lands vs the original (start/end offset, speech overlap) | exact |
+| same voice | ECAPA-TDNN speaker embeddings: dub vs this speaker's voice vs the other speakers | good: picked the right speaker in 19/19 lines across languages (WavLM-sv did not, so it is not used for flags) |
+| delivery / prosody | Meta AutoPCP-multilingual-v2 (built for cross-language prosody) | useful: matching pairs 2.5 vs mismatched 1.9 |
+| emotion | emotion2vec+ large label, audEERING arousal/valence/dominance | label changes only; the similarity score barely separates matching from mismatched lines |
+| questions | Parselmouth pitch at the end of lines that end with "?" | rough |
+| meaning | COMET-Kiwi + a Claude judge (meaning and tone, 1-5) | judge is the most useful; COMET-Kiwi is weaker for low-resource languages |
+| broken audio | UTMOSv2 | only very low scores mean anything (dubbing research finds MOS predictors do not track human ratings) |
+
+Flag levels are in `LIMITS` at the top of `pipeline/match.py`; tune them by listening. Licences: AutoPCP and
+COMET-Kiwi are CC-BY-NC, the audEERING model CC-BY-NC-SA. `MATCH_NONCOMMERCIAL=off` skips them, `MATCH=off`
+skips the report. COMET-Kiwi is gated: accept its terms once at huggingface.co/Unbabel/wmt22-cometkiwi-da
+(with the same account as your `HF_TOKEN`).
+
 ## Adding a language
 
 Most languages need nothing: `pipeline/langs.py` lists 100+ with their script, ISO code and engine, and any

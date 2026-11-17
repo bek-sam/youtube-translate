@@ -114,8 +114,11 @@ def videos():
             t = load_json(f"{D}/timing.json") if os.path.exists(f"{D}/timing.json") else None
             qc = load_json(f"{D}/qc.json") if os.path.exists(f"{D}/qc.json") else {}
             files = sorted(f for f in os.listdir(D) if f.endswith((".mp4", ".m4a", ".srt"))) if os.path.isdir(D) else []
+            LD = os.path.join(d, "lang", l)
+            mj = load_json(f"{LD}/match.json") if os.path.exists(f"{LD}/match.json") else {}
             ls.append({"code": l, "name": name(l), "timing": t, "flagged": sum(bool(v["flags"]) for v in qc.values()),
-                       "files": files})
+                       "files": files, "reports": [f for f in ("quality.md", "match.md") if os.path.exists(f"{LD}/{f}")],
+                       "match_flagged": sum(bool(v["flags"]) for v in mj.get("lines", {}).values()) if mj else None})
         extra = [f for f in os.listdir(d) if f.endswith(("_all_languages.mkv", "UPLOAD.md"))]
         out.append({"id": vid, "langs": ls, "files": extra})
     return out

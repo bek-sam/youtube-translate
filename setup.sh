@@ -4,6 +4,7 @@
 #   envs/sep   RoFormer voice/background separation (audio-separator)        ~1 GB
 #   envs/omni  OmniVoice: local voice cloning in 600+ languages               ~1 GB (+ model on first use)
 #   envs/diar  pyannote speaker detection (needs HF_TOKEN, see README)        ~1 GB
+#   envs/eval  match report: speaker, emotion, prosody, naturalness, COMET    ~1.5 GB (+ ~5 GB models on first use)
 # Skip one with SKIP=diar (or SKIP="diar omni").
 set -e
 cd "${0:A:h}"
@@ -31,6 +32,12 @@ mkdir -p envs
 tool sep "audio-separator[cpu]"
 tool omni torch==2.8.0 torchaudio==2.8.0 omnivoice soundfile
 tool diar pyannote.audio soundfile
+tool eval torch==2.8.0 torchaudio==2.8.0 "transformers<5" speechbrain funasr praat-parselmouth soundfile librosa \
+  unbabel-comet "setuptools<81" "git+https://github.com/sarulab-speech/UTMOSv2.git"
+# AutoPCP (Meta, CC-BY-NC): prosody similarity across languages, for the match report
+[ -s models/autopcp/model.pt ] || { mkdir -p models/autopcp && curl -fsSL -o models/autopcp/a.zip \
+  https://dl.fbaipublicfiles.com/speech_expressivity_evaluation/AutoPCP-multilingual-v2.zip && \
+  (cd models/autopcp && unzip -oq a.zip && rm a.zip); }
 # the fine-tuned Hocaefendi voice model (Seed-VC), from the GitHub release
 REL=https://github.com/bek-sam/translate-vaaz/releases/download/voice-model-v1
 mkdir -p models/hoca voices/hoca

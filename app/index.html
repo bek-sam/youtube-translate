@@ -94,7 +94,9 @@ async function refresh() {
     ${v.files.map(f => ` · <a href="/files/${v.id}/${f}">${esc(f)}</a>`).join("")}
     <table>${v.langs.map(l => `<tr><td>${esc(l.name)}</td>
       <td>${l.timing ? `${l.timing["start_within_0.3"]}/${l.timing.phrases} phrases on time` : "not voiced yet"}
-      ${l.flagged ? `<span class="flag"> · ${l.flagged} flagged</span>` : ""}</td>
+      ${l.flagged ? `<span class="flag"> · ${l.flagged} flagged</span>` : ""}
+      ${l.match_flagged != null ? `<span class="${l.match_flagged ? "flag" : ""}"> · match: ${l.match_flagged} to listen to</span>` : ""}
+      ${(l.reports || []).map(f => `<br><a href="/files/${v.id}/lang/${l.code}/${f}">${esc(f)}</a>`).join("")}</td>
       <td>${l.files.map(f => `<a href="/files/${v.id}/lang/${l.code}/dub/${f}">${esc(f)}</a>`).join("<br>")}</td>
       <td><button class="ghost" onclick="edit('${v.id}','${l.code}')">lines</button></td></tr>`).join("")}</table></div>`).join("");
 }
