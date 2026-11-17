@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 for i, t in enumerate(texts)]
         json.dump(jobs, open(f"{tmp}/jobs.json", "w"), ensure_ascii=False)
         subprocess.run([os.path.join(ROOT, "envs", "omni", "bin", "python"), os.path.join(ROOT, "tools", "omni_worker.py"),
-                        f"{tmp}/jobs.json", cfg("OMNIVOICE_STEPS")], check=True,
+                        f"{tmp}/jobs.json", cfg("OMNIVOICE_STEPS"), cfg("OMNIVOICE_DTYPE"), cfg("OMNIVOICE_BATCH")], check=True,
                        env=dict(os.environ, PYTORCH_ENABLE_MPS_FALLBACK="1"))
         for i, t in enumerate(texts):
             x, sr = sf.read(f"{tmp}/{i}.wav")

@@ -39,6 +39,8 @@ DEFAULTS = {
     "QC_MAX_CER": "0.25",                  # back-transcription error above this flags a line
     "FIT_ROUNDS": "2",                     # closed-loop rewrites of lines whose voice does not fit
     "OMNIVOICE_STEPS": "32",
+    "OMNIVOICE_DTYPE": "float16",          # float16 needs about half the memory of float32
+    "OMNIVOICE_BATCH": "1",                # pieces read together: keep 1 on Macs (batches give noise)
     "SEEDVC_AFTER_OMNIVOICE": "on",        # on = Seed-VC on OmniVoice takes only with a fine-tuned model; always; off
     "DEFAULT_PROFILE": "",                 # voice profile of a one-speaker video (default: auto; "default" for vaaz)
     "ELEVENLABS_BASE_VOICE_ID": "",        # ElevenLabs voice for speakers without a profile (default: VOICE_ID)

@@ -142,7 +142,7 @@ if ENG == "omnivoice":
     py = os.path.join(ROOT, "envs", "omni", "bin", "python")
     if not os.path.exists(py):
         sys.exit("OmniVoice is not installed: run setup.sh")
-    r = subprocess.run([py, os.path.join(ROOT, "tools", "omni_worker.py"), jp, cfg("OMNIVOICE_STEPS")],
+    r = subprocess.run([py, os.path.join(ROOT, "tools", "omni_worker.py"), jp, cfg("OMNIVOICE_STEPS"), cfg("OMNIVOICE_DTYPE"), cfg("OMNIVOICE_BATCH")],
                        env=dict(os.environ, PYTORCH_ENABLE_MPS_FALLBACK="1"))
     if r.returncode:
         sys.exit("OmniVoice failed")
