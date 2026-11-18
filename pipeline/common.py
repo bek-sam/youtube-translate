@@ -23,8 +23,8 @@ DEFAULTS = {
     "SEEDVC_PYTHON": "",                   # default: <SEEDVC_DIR>/.venv/bin/python
     "SEEDVC_CHECKPOINT": "",               # empty = Seed-VC's base model
     "SEEDVC_CONFIG": "",
-    "SEEDVC_STEPS": "40",
-    "SEEDVC_CFG": "0.7",
+    "SEEDVC_STEPS": "25",                  # 25 = same quality as 40, ~35% faster (tested 2026-11-17)
+    "SEEDVC_CFG": "0.9",                    # 0.9 = closer to the speaker than 0.7 (ECAPA 0.61->0.63, hoca 0.75->0.77)
     "REF_SECONDS": "24",                   # length of the speaker reference clip cut from each video
     "CLAUDE_MODEL": "claude-opus-5-5",
     "WHISPER_MODEL": "openai/whisper-large-v3-turbo",
