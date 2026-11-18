@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 
 from claude_call import ask
-from common import ROOT, cfg, ldir, load_json, profile, speakers
+from common import ROOT, cfg, ldir, load_json, speaker_profile, speakers
 from langs import engine, learn_rate, name, rate_source, units
 
 I = os.path.abspath(sys.argv[1])
@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         import elevenlabs
         for i, t in enumerate(texts):
-            elevenlabs.tts(f"{tmp}/{i}.mp3", t, voice_id=profile(spk.get("profile")).get("elevenlabs_voice_id"), lang=lang)
+            elevenlabs.tts(f"{tmp}/{i}.mp3", t, voice_id=speaker_profile(spk).get("elevenlabs_voice_id"), lang=lang)
             al = load_json(f"{tmp}/{i}.mp3.align.json")
             secs = al["character_end_times_seconds"][-1] - al["character_start_times_seconds"][0]
             learn_rate(lang, eng, units(t, lang), secs * 0.92)   # minus the short gaps between words

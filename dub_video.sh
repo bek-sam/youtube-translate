@@ -65,6 +65,7 @@ prep() {
   step "5/6 measure the pauses, cut each speaker's voice reference"
   $PY $P/measure.py $DIR > $DIR/measure.log && tail -1 $DIR/measure.log
   $PY $P/speakers.py refs $DIR
+  $PY $P/voicematch.py $DIR || echo "(voice match failed: base voice from config.env)"
   for L in ${=LANGS}; do
     step "6/6 translate into $(lname $L) (Claude)"
     export TGT_LANG=$L

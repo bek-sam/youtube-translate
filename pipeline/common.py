@@ -34,6 +34,7 @@ DEFAULTS = {
     "SEPARATOR": "roformer",               # roformer (audio-separator) or demucs
     "ROFORMER_MODEL": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
     "ROFORMER_OVERLAP": "2",               # chunk overlap: 2 = about twice as fast as the model's default
+    "VOICE_MATCH": "on",                   # speakers without a profile get the closest ElevenLabs premade voice
     "CATCHUP_MAX": "1.12",                 # assemble: a late piece may be read up to this much faster
     "MATCH_METRICS": "all",                # match report: speaker,emotion,avd,autopcp,pitch,utmos,comet
     "MATCH_NONCOMMERCIAL": "on",           # off = skip the non-commercial models (avd, autopcp, comet)
@@ -140,6 +141,14 @@ def speakers(I):
         return load_json(p)
     return {"S1": {"profile": "default", "ref": f"{I}/ref.wav", "ref_short": f"{I}/ref_short.wav",
                    "ref_text": ""}}
+
+
+def speaker_profile(d):
+    """The voice settings for one speaker of speakers.json: its profile, plus the base voice voicematch chose."""
+    p = profile(d.get("profile", "default"))
+    if d.get("elevenlabs_voice_id") and (d.get("profile") == "auto" or d.get("voice_locked")):
+        p = dict(p, elevenlabs_voice_id=d["elevenlabs_voice_id"])
+    return p
 
 
 def profile(name):

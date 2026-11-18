@@ -16,7 +16,7 @@ import tempfile
 import numpy as np
 import soundfile as sf
 
-from common import ROOT, cfg, ffmpeg, groups, ldir, load_json, path_cfg, profile, save_json, speakers
+from common import ROOT, cfg, ffmpeg, groups, ldir, load_json, path_cfg, profile, save_json, speakers, speaker_profile
 from langs import engine as lang_engine, learn_rate, units
 
 I = os.path.abspath(sys.argv[1])
@@ -51,7 +51,7 @@ def archive(k):
 def spk_of(s):
     lab = s.get("speaker", "S1")
     d = SPK.get(lab) or next(iter(SPK.values()))
-    return lab, d, profile(d.get("profile", "default"))
+    return lab, d, speaker_profile(d)
 
 
 def seedvc(src, out, la, ref, prof):
