@@ -41,6 +41,22 @@ def env(x, hop=441):  # 10 ms frames, dB re max
     return 20 * np.log10(e / (e.max() + 1e-12) + 1e-9)
 
 
+MAX_TEMPO = float(cfg("CATCHUP_MAX"))   # how much faster a late piece may be read to catch up (1.12 = 12%)
+
+
+def tempo(x, f):
+    """x read f times faster, same pitch (ffmpeg atempo: clean up to ~1.15)."""
+    if f <= 1.005:
+        return x
+    a, b = f"{O}/_t_in.wav", f"{O}/_t_out.wav"
+    sf.write(a, x, SR)
+    ffmpeg("-i", a, "-filter:a", f"atempo={f:.4f}", b)
+    y, _ = sf.read(b)
+    os.remove(a)
+    os.remove(b)
+    return y
+
+
 def trim(x, db=-38):
     on = np.where(env(x) > db)[0]
     return x[max(0, on[0] * 441 - 441): min(len(x), (on[-1] + 1) * 441 + 1764)] if len(on) else x
@@ -53,13 +69,13 @@ vp, bp = stems(I)
 vocals = load(vp)
 bg = load(bp)
 track = np.zeros(len(bg) + SR * 5)
-cursor, table, place = 0.0, [], {}
+cursor, table, place, last_spk, sped = 0.0, [], {}, None, 0
 for idx, s in enumerate(segs):
     k = str(s["id"])
     a, b = int(s["start"] * SR), int(s["end"] * SR)
     if k not in tr:  # kept in the original language: his own voice
         track[a:b] += vocals[a:b]
-        cursor = s["end"]
+        cursor, last_spk = s["end"], s.get("speaker")
         table.append((k, "original voice", "", ""))
         continue
     meta = load_json(f"{O}/conv/{k}.meta.json")
@@ -84,8 +100,18 @@ for idx, s in enumerate(segs):
     limit = nxt["start"] - 0.05 if nxt is not None and str(nxt["id"]) not in tr else None  # never run into his original
     devs = []
     place[k] = {"orig": [[round(a_, 3), round(b_, 3)] for a_, b_ in zip(starts, ends)], "dub": []}
+    spk = s.get("speaker")
     for pi, (pc, gs, ge) in enumerate(zip(pieces, starts, ends)):
-        t0 = max(gs, cursor)
+        # a new speaker may come in right after the last one (people answer quickly); the same speaker keeps a breath
+        t0 = max(gs, cursor if spk == last_spk else cursor - 0.07)
+        # running late, or about to push the next phrase late: read this piece a little faster to catch up
+        nxt_start = starts[pi + 1] if pi + 1 < len(starts) else (nxt["start"] if nxt is not None else None)
+        late_end = (t0 + len(pc) / SR + 0.12 - nxt_start) if nxt_start is not None else 0
+        need = max(t0 - gs, late_end)
+        if need > 0.1 and len(pc) > SR * 0.4:
+            f = min(MAX_TEMPO, (len(pc) / SR) / max(0.2, len(pc) / SR - need))
+            pc = tempo(pc, f)
+            sped += f > 1.005
         p = int(t0 * SR)
         if limit is not None and pi == len(pieces) - 1 and t0 + len(pc) / SR > limit:
             keep = max(int((limit - t0) * SR), 1)
@@ -94,7 +120,7 @@ for idx, s in enumerate(segs):
             pc[-f:] *= np.linspace(1, 0, f)
         track[p:p + len(pc)] += pc
         place[k]["dub"].append([round(t0, 3), round(t0 + len(pc) / SR, 3)])
-        cursor = t0 + len(pc) / SR + 0.12
+        cursor, last_spk = t0 + len(pc) / SR + 0.12, spk
         devs.append((round(t0 - gs, 2), round(t0 + len(pc) / SR - ge, 2)))
     table.append((k, f"x{la:.2f}", " ".join(f"{d0:+.1f}" for d0, _ in devs), f"{devs[-1][1]:+.1f}"))
 
@@ -168,6 +194,7 @@ summary = {"phrases": len(st), "start_within_0.3": sum(abs(v) <= 0.3 for v in st
            "latest_end": max(en, default=0), "overrun_s": round(over, 2), "length_s": round(L / SR, 2)}
 save_json(summary, f"{O}/timing.json")
 save_json(place, f"{O}/placements.json")   # where each phrase is in the original and in the dub (match.py)
+print(f"{sped} pieces read up to {MAX_TEMPO:.2f}x faster to stay on time", flush=True)
 print(f"{len(st)} phrases: {summary['start_within_0.3']} start within 0.3 s of the original "
       f"(latest {summary['latest_start']:+.1f} s); {summary['end_within_0.5']} of {len(en)} lines end within 0.5 s "
       f"(latest {summary['latest_end']:+.1f} s)")

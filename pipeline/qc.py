@@ -211,7 +211,44 @@ def resynth(ids, force=True):
     subprocess.run(cmd + (["--force"] if force else []), check=True)
 
 
+def timing_culprits(late_s=0.3):
+    """After assemble: phrases that start late because the piece before them ran long. The line holding that
+    piece is the one to shorten: {line: how many seconds it should lose}."""
+    place = load_json(f"{O}/placements.json")
+    seq = [(k, i, o, d) for k, v in place.items() for i, (o, d) in enumerate(zip(v["orig"], v["dub"]))]
+    need = {}
+    for n, (k, i, o, d) in enumerate(seq):
+        late = d[0] - o[0]
+        if late > late_s and n > 0:
+            prev = seq[n - 1][0]
+            need[prev] = max(need.get(prev, 0), late + 0.1)
+    return need
+
+
+def timing_fix():
+    """One round: shorten the lines that push later phrases off time, read them again, check them."""
+    need = timing_culprits()
+    if not need:
+        print("timing: every phrase starts on time, nothing to shorten")
+        return []
+    place = load_json(f"{O}/placements.json")
+    fake = {}
+    for k, sec in need.items():
+        dur = sum(b - a for a, b in place[k]["dub"])
+        fake[k] = {"ratio": dur / max(0.3, dur - sec)}
+    print(f"timing: lines {', '.join(need)} push the next phrases late: asking for shorter versions", flush=True)
+    changed = rewrite(list(need), fake)
+    resynth(changed, force=False)
+    check_all(set(changed))
+    if changed:
+        open(f"{O}/.reassemble", "w").write(",".join(changed))
+    return changed
+
+
 if __name__ == "__main__":
+    if "--timing" in sys.argv:   # after assemble
+        timing_fix()
+        sys.exit(0)
     if "--report" in sys.argv:   # after assemble: add the timing numbers
         report(load_json(f"{O}/qc.json") if os.path.exists(f"{O}/qc.json") else {})
         sys.exit(0)

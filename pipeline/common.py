@@ -34,6 +34,7 @@ DEFAULTS = {
     "SEPARATOR": "roformer",               # roformer (audio-separator) or demucs
     "ROFORMER_MODEL": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
     "ROFORMER_OVERLAP": "2",               # chunk overlap: 2 = about twice as fast as the model's default
+    "CATCHUP_MAX": "1.12",                 # assemble: a late piece may be read up to this much faster
     "MATCH_METRICS": "all",                # match report: speaker,emotion,avd,autopcp,pitch,utmos,comet
     "MATCH_NONCOMMERCIAL": "on",           # off = skip the non-commercial models (avd, autopcp, comet)
     "MATCH": "on",                         # off = no match report after assemble

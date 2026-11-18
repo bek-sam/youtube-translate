@@ -88,6 +88,8 @@ voice() {
     $PY $P/qc.py $DIR --fix
     step "$(lname $L): assemble"
     $PY $P/assemble.py $DIR
+    $PY $P/qc.py $DIR --timing
+    if [ -f $DIR/lang/$L/dub/.reassemble ]; then rm $DIR/lang/$L/dub/.reassemble; step "$(lname $L): assemble again with the shorter lines"; $PY $P/assemble.py $DIR; fi
     $PY $P/qc.py $DIR --report
     if [ "$(cfg MATCH)" != off ]; then step "$(lname $L): match report (voice, emotion, prosody, timing, meaning)"; $PY $P/match.py $DIR || echo "(match report failed: skipped)"; fi
     if [ "$(cfg ONTEXT)" = on ]; then step "$(lname $L): on-screen text (experimental)"; $PY $P/ontext.py $DIR || echo "(on-screen text failed: skipped)"; fi
