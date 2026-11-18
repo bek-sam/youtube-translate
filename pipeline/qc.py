@@ -147,7 +147,9 @@ def check_all(ids=None):
             flags.append(f"too long (x{ratio:.2f})")
         elif ratio < SHORT:
             flags.append(f"too short (x{ratio:.2f})")
-        qc[k] = {"cer": round(c, 3), "ratio": round(ratio, 2), "heard": heard.strip(), "flags": flags}
+        rereads = qc.get(k, {}).get("rereads", 0) if qc.get(k, {}).get("text") == tr[k] else 0
+        qc[k] = {"cer": round(c, 3), "ratio": round(ratio, 2), "heard": heard.strip(), "flags": flags,
+                 "text": tr[k], "rereads": rereads}
         print(f"line {k}: CER {c:.2f}, length x{ratio:.2f} {'⚠ ' + '; '.join(flags) if flags else 'ok'}", flush=True)
     save_json(qc, f"{O}/qc.json")
     return qc
@@ -255,7 +257,8 @@ if __name__ == "__main__":
     only = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
     qc = check_all(only)
     if "--fix" in sys.argv:
-        tried = {}
+        # re-reads are remembered in qc.json: running again never re-reads a line that was already given its chance
+        tried = {k: v.get("rereads", 0) for k, v in qc.items()}
         for rnd in range(int(cfg("FIT_ROUNDS"))):
             fit = [k for k, v in qc.items() if any(f.startswith(("too long", "too short")) for f in v["flags"])]
             garbled = [k for k, v in qc.items() if any(f.startswith("words") for f in v["flags"])
@@ -275,4 +278,7 @@ if __name__ == "__main__":
             for k in garbled:
                 tried[k] = tried.get(k, 0) + 1
             qc = check_all(set(changed) | set(garbled))
+            for k in garbled:
+                qc[k]["rereads"] = tried[k]
+            save_json(qc, f"{O}/qc.json")
     report(qc)

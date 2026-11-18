@@ -94,6 +94,14 @@ for idx, s in enumerate(segs):
         cuts.append((lo + int(np.argmin(e[lo:hi]))) * 441)
     pieces = [trim(x[c0:c1]) for c0, c1 in zip([0] + cuts, cuts + [len(x)])]
     starts, ends = groups(s)
+    # the pauses were measured again (new separation, other pause setting) and no longer match the | marks:
+    # join the phrases with the shortest gap, or the pieces, until the counts match
+    while len(starts) > len(pieces) > 0:
+        i = min(range(len(starts) - 1), key=lambda j: starts[j + 1] - ends[j])
+        starts, ends = starts[:i + 1] + starts[i + 2:], ends[:i] + ends[i + 1:]
+    while len(pieces) > len(starts) > 0:
+        i = min(range(len(pieces) - 1), key=lambda j: len(pieces[j]) + len(pieces[j + 1]))
+        pieces = pieces[:i] + [np.concatenate([pieces[i], np.zeros(int(0.15 * SR)), pieces[i + 1]])] + pieces[i + 2:]
     if len(pieces) != len(starts):
         sys.exit(f"line {k}: {len(pieces)} pieces but he has {len(starts)} phrases — fix its | marks in REVIEW.md")
     nxt = segs[idx + 1] if idx + 1 < len(segs) else None
