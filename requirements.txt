@@ -5,4 +5,5 @@ soundfile>=0.12
 numpy
 torch
 transformers>=4.40   # Whisper, only when a video has no automatic captions
+# faster-whisper        # optional: only for WHISPER_BACKEND=faster-whisper (VAD splitting, faster on CPU)
 yt-dlp

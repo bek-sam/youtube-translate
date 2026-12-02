@@ -28,6 +28,9 @@ DEFAULTS = {
     "REF_SECONDS": "24",                   # length of the speaker reference clip cut from each video
     "CLAUDE_MODEL": "claude-opus-5-5",
     "WHISPER_MODEL": "openai/whisper-small",
+    "WHISPER_BACKEND": "transformers",  # or "faster-whisper" (pip install faster-whisper): VAD splitting, faster on CPU
+    "WHISPER_CHUNK_S": "30",            # Whisper fallback window length, seconds
+    "WHISPER_STRIDE_S": "5",            # overlap on each side of a window; edge words are kept from one window only
 }
 VOWELS = {
     "tr": set("aeıioöuüâîûAEIİOÖUÜÂÎÛ"),
