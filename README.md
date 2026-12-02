@@ -32,6 +32,13 @@ Respect the rights of the channels that publish the original talks.
 
 Typical result: most phrases start within 0.3 s of the original. `work/<id>/dub/timing.md` shows every line.
 
+**No captions?** Step 2 falls back to Whisper, transcribed in overlapping windows
+(`WHISPER_CHUNK_S=30`, `WHISPER_STRIDE_S=5`) so words at a window edge are heard once,
+with context, instead of being cut or doubled. `WHISPER_MODEL` picks the model
+(e.g. `openai/whisper-large-v3-turbo` for Turkish); `WHISPER_BACKEND=faster-whisper`
+needs `pip install faster-whisper`, splits windows at silences (VAD), and is much faster
+on CPU. See `scripts/compare_whisper.py` for the caption-vs-fallback comparison.
+
 ## Setup (macOS or Linux)
 
 You need: Python 3.11 and 3.10 (or [uv](https://github.com/astral-sh/uv)), git, Node.js (helps yt-dlp),
